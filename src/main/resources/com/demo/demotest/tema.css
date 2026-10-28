@@ -1,0 +1,59 @@
+.root {
+    -fx-font-family: "Segoe UI";
+    -fx-font-size: 13px;
+}
+
+.aviso {
+    -fx-text-fill: #92400e;
+}
+
+.error-validacion {
+    -fx-text-fill: #b91c1c;
+}
+
+.modo-oscuro {
+    -fx-base: #273449;
+    -fx-background: #111827;
+    -fx-control-inner-background: #1f2937;
+    -fx-control-inner-background-alt: #253247;
+    -fx-accent: #60a5fa;
+    -fx-focus-color: #60a5fa;
+    -fx-faint-focus-color: #60a5fa33;
+    -fx-light-text-color: #f3f4f6;
+    -fx-mid-text-color: #cbd5e1;
+    -fx-dark-text-color: #f3f4f6;
+    -fx-text-background-color: #f3f4f6;
+    -fx-background-color: -fx-background;
+}
+
+.modo-oscuro .label,
+.modo-oscuro .check-box {
+    -fx-text-fill: #f3f4f6;
+}
+
+.modo-oscuro .text-field {
+    -fx-text-fill: #f3f4f6;
+    -fx-prompt-text-fill: #aab8cc;
+    -fx-highlight-fill: #2563eb;
+    -fx-highlight-text-fill: white;
+}
+
+.modo-oscuro .table-cell {
+    -fx-text-fill: #f3f4f6;
+}
+
+.modo-oscuro .table-row-cell:selected {
+    -fx-background-color: #1d4ed8;
+}
+
+.modo-oscuro .aviso {
+    -fx-text-fill: #fcd34d;
+}
+
+.modo-oscuro .error-validacion {
+    -fx-text-fill: #fca5a5;
+}
+
+.modo-oscuro .dialog-pane:header .header-panel {
+    -fx-background-color: #1f2937;
+}
