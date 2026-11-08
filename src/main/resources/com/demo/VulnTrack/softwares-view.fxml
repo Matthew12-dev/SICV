@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<BorderPane fx:id="raiz" stylesheets="@tema.css" xmlns="http://javafx.com/javafx/21"
+ xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.demo.VulnTrack.SoftwaresController">
+ <padding><Insets top="24" right="24" bottom="24" left="24"/></padding>
+ <top>
+  <VBox spacing="10">
+   <padding><Insets bottom="20"/></padding>
+   <fx:include source="session-bar.fxml"/>
+   <HBox spacing="8.0">
+    <Button styleClass="boton-azul" fx:id="atras" text="←" disable="true" accessibleText="Retroceder">
+     <tooltip><Tooltip text="Retroceder"/></tooltip>
+    </Button>
+    <Button styleClass="boton-azul" fx:id="adelante" text="→" disable="true" accessibleText="Avanzar">
+     <tooltip><Tooltip text="Avanzar"/></tooltip>
+    </Button>
+   </HBox>
+   <Label fx:id="titulo" text="VulnTrack · Software" style="-fx-font-size: 26px; -fx-font-weight: bold;"/>
+   <Label fx:id="activo" wrapText="true"/>
+   <Label fx:id="descripcion" text="Consulta de software inventariado para este activo."/>
+   <HBox spacing="12" alignment="CENTER_LEFT">
+    <Label text="Categoría"/>
+    <ComboBox fx:id="categoria" prefWidth="180" accessibleText="Filtrar por categoría"/>
+    <TextField fx:id="buscar" promptText="Buscar software…" HBox.hgrow="ALWAYS"/>
+    <Button styleClass="boton-azul" fx:id="actualizar" text="Actualizar" onAction="#actualizar"/>
+   </HBox>
+   <HBox spacing="12">
+    <Button styleClass="boton-verde" fx:id="agregar" text="+ Agregar software" onAction="#agregarSoftware"/>
+    <Button styleClass="boton-azul" fx:id="editar" text="Editar software" onAction="#editarSoftware"/>
+    <Button styleClass="boton-rojo" fx:id="eliminar" text="Eliminar software" onAction="#eliminarSoftware"/>
+   </HBox>
+   <Button styleClass="boton-azul" fx:id="verVulnerabilidades" text="Ver vulnerabilidades" onAction="#verVulnerabilidades"/>
+   <Label text="Escape: volver al inventario"/>
+   <Label fx:id="aviso" styleClass="aviso" wrapText="true"/>
+  </VBox>
+ </top>
+ <center>
+  <TableView fx:id="tabla" editable="false">
+   <columns>
+    <TableColumn fx:id="columnaId" text="ID" prefWidth="70"/>
+    <TableColumn fx:id="columnaSwId" text="SW-ID" prefWidth="80"/>
+    <TableColumn fx:id="columnaCategoria" text="Categoría" prefWidth="160"/>
+    <TableColumn fx:id="columnaNombre" text="Nombre" prefWidth="250"/>
+    <TableColumn fx:id="columnaVersion" text="Versión" prefWidth="120"/>
+    <TableColumn fx:id="columnaEstado" text="Estado" prefWidth="170"/>
+   </columns>
+   <placeholder><Label text="No hay softwares que mostrar."/></placeholder>
+  </TableView>
+ </center>
+</BorderPane>

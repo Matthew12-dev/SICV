@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?><?import javafx.scene.control.*?><?import javafx.scene.layout.*?>
+<BorderPane fx:id="raiz" styleClass="modo-oscuro" stylesheets="@tema.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.demo.VulnTrack.TicketsController">
+<padding><Insets top="24" right="24" bottom="24" left="24"/></padding>
+<top><VBox spacing="12"><fx:include source="session-bar.fxml"/>
+<HBox spacing="8"><Button styleClass="boton-azul" fx:id="atras" text="←" disable="true"/><Button styleClass="boton-azul" fx:id="adelante" text="→" disable="true"/></HBox>
+<Label text="Tickets de mitigación" style="-fx-font-size: 26px; -fx-font-weight: bold;"/>
+<Label text="Aceptar → atender → presentar evidencia → validar → cerrar"/>
+<HBox spacing="12"><TextField fx:id="buscar" promptText="Buscar tickets…" HBox.hgrow="ALWAYS"/><Button styleClass="boton-azul" text="Actualizar" onAction="#actualizar"/></HBox>
+<FlowPane fx:id="acciones" hgap="8" vgap="8"/><Label fx:id="aviso" wrapText="true"/>
+<Label text="Escape: volver al inicio"/><Region prefHeight="8"/>
+</VBox></top><center><TableView fx:id="tabla"/></center></BorderPane>

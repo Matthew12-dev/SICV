@@ -5,9 +5,9 @@
     <modelVersion>4.0.0</modelVersion>
 
     <groupId>com.demo</groupId>
-    <artifactId>DemoTest</artifactId>
+    <artifactId>VulnTrack</artifactId>
     <version>1.0-SNAPSHOT</version>
-    <name>demotest</name>
+    <name>VulnTrack</name>
 
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
@@ -16,9 +16,14 @@
 
     <dependencies>
         <dependency>
+            <groupId>com.google.code.gson</groupId>
+            <artifactId>gson</artifactId>
+            <version>2.11.0</version>
+        </dependency>
+        <dependency>
             <groupId>com.microsoft.sqlserver</groupId>
             <artifactId>mssql-jdbc</artifactId>
-            <version>13.2.0.jre11</version>
+            <version>12.6.1.jre11</version>
         </dependency>
         <dependency>
             <groupId>org.openjfx</groupId>
@@ -85,7 +90,7 @@
                         <!-- Default configuration for running with: mvn clean javafx:run -->
                         <id>default-cli</id>
                         <configuration>
-                            <mainClass>com.demo.demotest/com.demo.demotest.HelloApplication</mainClass>
+                            <mainClass>com.demo.VulnTrack/com.demo.VulnTrack.HelloApplication</mainClass>
                             <launcher>app</launcher>
                             <jlinkZipName>app</jlinkZipName>
                             <jlinkImageName>app</jlinkImageName>

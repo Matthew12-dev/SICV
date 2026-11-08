@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<DialogPane fx:id="panel" stylesheets="@tema.css" xmlns="http://javafx.com/javafx/21"
+ xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.demo.VulnTrack.SoftwareFormController">
+ <content>
+  <GridPane fx:id="formulario" hgap="14" vgap="14">
+   <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
+   <columnConstraints><ColumnConstraints minWidth="100"/><ColumnConstraints minWidth="260" hgrow="ALWAYS"/></columnConstraints>
+   <Label fx:id="activo" GridPane.columnSpan="2" GridPane.rowIndex="0"/>
+   <Label text="Categoría *" GridPane.rowIndex="1"/>
+   <ComboBox fx:id="categoria" promptText="Selecciona una categoría" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+   <Label text="Nombre *" GridPane.rowIndex="2"/>
+   <TextField fx:id="nombre" promptText="Nombre del software o firmware" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+   <Label text="Versión *" GridPane.rowIndex="3"/>
+   <TextField fx:id="version" promptText="Ej.: 1.0" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+   <Label text="Estado *" GridPane.rowIndex="4"/>
+   <TextField fx:id="estado" promptText="Ej.: Activo, Pendiente, Obsoleto" GridPane.columnIndex="1" GridPane.rowIndex="4"/>
+   <Label fx:id="error" wrapText="true" maxWidth="400" styleClass="error-validacion" GridPane.columnSpan="2" GridPane.rowIndex="5"/>
+  </GridPane>
+ </content>
+ <buttonTypes>
+  <ButtonType fx:id="guardar" text="Guardar" buttonData="OK_DONE"/>
+  <ButtonType fx:id="cancelar" text="Cancelar" buttonData="CANCEL_CLOSE"/>
+ </buttonTypes>
+</DialogPane>

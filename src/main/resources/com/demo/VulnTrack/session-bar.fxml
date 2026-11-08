@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?><?import javafx.scene.layout.*?>
+<HBox fx:id="barra" spacing="10" alignment="CENTER_LEFT" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.demo.VulnTrack.SessionBarController">
+<Label fx:id="cuenta"/><Region HBox.hgrow="ALWAYS"/><Button styleClass="boton-azul" text="Tickets" onAction="#tickets"/><Button styleClass="boton-azul" fx:id="cuentas" text="Cuentas" onAction="#cuentas"/><Button styleClass="boton-azul" text="Cambiar contraseña" onAction="#cambiarClave"/><Button styleClass="boton-rojo" text="Cerrar sesión" onAction="#salir"/>
+</HBox>
