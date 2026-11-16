@@ -15,6 +15,7 @@ public final class CuentasView {
   if(!Sesion.exigir().administraCuentas())throw new SecurityException("No tienes permiso de gestión de cuentas.");
   ICuentaService service=AppContext.getInstance().getCuentaService();BorderPane root=new BorderPane();root.setPadding(new javafx.geometry.Insets(24));root.getStylesheets().add(CuentasView.class.getResource("tema.css").toExternalForm());
   TableView<Fila> tabla=new TableView<>();col(tabla,"Usuario",f->f.cuenta().usuario());col(tabla,"Nombre",f->f.cuenta().nombre());col(tabla,"Rol",f->f.cuenta().rol().name());col(tabla,"Activa",f->""+f.activa());col(tabla,"Gestiona cuentas",f->""+f.cuenta().administraCuentas());Label aviso=new Label();
+  ColumnasUniformes.configurar(tabla);
   Runnable cargar=()->Ui.tarea(()->service.listar().stream().map(c->new Fila(c,service.activa(c.id()))).toList(),l->{tabla.getItems().setAll(l);aviso.setText(l.size()+" cuentas");},ex->aviso.setText(ex.getMessage()));
   Button atras=new Button("←"),adelante=new Button("→"),nuevo=new Button("Nueva cuenta"),editar=new Button("Editar / restablecer contraseña"),actualizar=new Button("Actualizar");
   Ui.colorBoton(nuevo,"boton-verde");Ui.colorBoton(editar,"boton-azul");Ui.colorBoton(actualizar,"boton-azul");
@@ -30,5 +31,5 @@ public final class CuentasView {
   d.getDialogPane().lookupButton(ButtonType.OK).addEventFilter(javafx.event.ActionEvent.ACTION,e->{e.consume();String u=usuario.getText(),n=nombre.getText(),c=correo.getText(),es=especialidad.getText(),ar=null;Rol r=rol.getValue();boolean ac=activa.isSelected(),ge=gestion.isSelected();char[] np=nueva.getText().toCharArray(),ap=admin.getText().toCharArray();admin.clear();nueva.clear();g.setDisable(true);d.getDialogPane().lookupButton(ButtonType.OK).setDisable(true);
    Ui.tarea(()->{service.guardar(fila==null?0:fila.cuenta().id(),u,n,c,r,ac,ge,es,ar,np,ap);return true;},res->{Ui.finalizarEscritura(d);fin.run();},ex->{g.setDisable(false);d.getDialogPane().lookupButton(ButtonType.OK).setDisable(false);error.setText(ex.getMessage());});});d.showAndWait();
  }
- private static void col(TableView<Fila> t,String nombre,Function<Fila,String> dato){TableColumn<Fila,String> c=new TableColumn<>(nombre);c.setPrefWidth(170);c.setCellValueFactory(v->new javafx.beans.property.ReadOnlyStringWrapper(dato.apply(v.getValue())));t.getColumns().add(c);}
+ private static void col(TableView<Fila> t,String nombre,Function<Fila,String> dato){TableColumn<Fila,String> c=new TableColumn<>(nombre);c.setCellValueFactory(v->new javafx.beans.property.ReadOnlyStringWrapper(dato.apply(v.getValue())));t.getColumns().add(c);}
 }

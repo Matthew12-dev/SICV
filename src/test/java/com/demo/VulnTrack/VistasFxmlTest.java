@@ -519,13 +519,13 @@ class VistasFxmlTest {
             return null;
         });
     }
-    @Test void usuarioTieneVistasSoloLecturaYEspecialistaNoGestionaInventario() throws Exception {
+    @Test void usuarioConsultaYEspecialistaSoloEditaHallazgos() throws Exception {
         fx(()->{
             Sesion.iniciar(new Cuenta(1,"usuario","Usuario","usuario@vulntrack.test",Rol.USUARIO,false,false,""));
             FXMLLoader a=new FXMLLoader(HelloApplication.class.getResource("inventario-view.fxml"));
  a.setControllerFactory(AppContext.getInstance()::getController);a.load();assertTrue(((Button)a.getNamespace().get("agregar")).isDisabled());
             FXMLLoader v=new FXMLLoader(HelloApplication.class.getResource("vulnerabilidades-view.fxml"));
- v.setControllerFactory(AppContext.getInstance()::getController);v.load();assertTrue(((Button)v.getNamespace().get("agregar")).isDisabled());assertTrue(((Button)v.getNamespace().get("solicitarTicket")).isDisabled());
+ v.setControllerFactory(AppContext.getInstance()::getController);v.load();assertTrue(((Button)v.getNamespace().get("agregar")).isDisabled());
             FXMLLoader lecturaSw=new FXMLLoader(HelloApplication.class.getResource("softwares-view.fxml"));
  lecturaSw.setControllerFactory(AppContext.getInstance()::getController);lecturaSw.load();
             for(FXMLLoader vista:java.util.List.of(a,lecturaSw,v)){
@@ -549,9 +549,18 @@ class VistasFxmlTest {
             FXMLLoader sw=new FXMLLoader(HelloApplication.class.getResource("softwares-view.fxml"));
  sw.setControllerFactory(AppContext.getInstance()::getController);sw.load();assertTrue(((Button)sw.getNamespace().get("agregar")).isDisabled());
             FXMLLoader vi=new FXMLLoader(HelloApplication.class.getResource("vulnerabilidades-view.fxml"));
- vi.setControllerFactory(AppContext.getInstance()::getController);vi.load();assertFalse(((Button)vi.getNamespace().get("agregar")).isDisabled());
-            FXMLLoader tickets=new FXMLLoader(HelloApplication.class.getResource("tickets-view.fxml"));
- tickets.setControllerFactory(AppContext.getInstance()::getController);tickets.load();assertTrue(tickets.getController() instanceof TicketsController);
+            vi.setControllerFactory(AppContext.getInstance()::getController);
+            vi.load();
+            assertTrue(((Button) vi.getNamespace().get("agregar")).isDisabled());
+            assertTrue(((Button) vi.getNamespace().get("eliminar")).isDisabled());
+            assertTrue(((Button) vi.getNamespace().get("editar")).isVisible());
+            @SuppressWarnings("unchecked")
+            TableView<Vulnerabilidad> hallazgos = (TableView<Vulnerabilidad>) vi.getNamespace().get("tabla");
+            hallazgos.setItems(javafx.collections.FXCollections.observableArrayList(
+                    new Vulnerabilidad(1, 1, 1, "", "", "Hallazgo", null, null,
+                            EstadoVulnerabilidad.NO_MITIGADO, java.time.LocalDate.now(), null)));
+            hallazgos.getSelectionModel().select(0);
+            assertFalse(((Button) vi.getNamespace().get("editar")).isDisabled());
             return null;
         });
     }
@@ -597,6 +606,46 @@ class VistasFxmlTest {
             assertFalse(resultado.isDone());
         } finally { liberar.countDown(); }
         assertTrue(resultado.get(5, TimeUnit.SECONDS));
+    }
+
+    @Test void tablasRepartenTodoElAnchoEnFullHdYAlRedimensionar() throws Exception {
+        fx(() -> {
+            for (String archivo : java.util.List.of("inventario-view.fxml", "softwares-view.fxml",
+                    "vulnerabilidades-view.fxml")) {
+                FXMLLoader loader = new FXMLLoader(HelloApplication.class.getResource(archivo));
+                loader.setControllerFactory(AppContext.getInstance()::getController);
+                Parent root = loader.load();
+                TableView<?> tabla = (TableView<?>) loader.getNamespace().get("tabla");
+                verificarAnchos(root, tabla);
+            }
+            // La gestión de cuentas construye sus cinco columnas en Java.
+            TableView<String> cuentas = new TableView<>();
+            for (int i = 0; i < 5; i++) cuentas.getColumns().add(new TableColumn<>("Campo " + i));
+            ColumnasUniformes.configurar(cuentas);
+            for (int i = 0; i < 100; i++) cuentas.getItems().add("Cuenta " + i);
+            verificarAnchos(new javafx.scene.layout.BorderPane(cuentas), cuentas);
+            cuentas.getColumns().getFirst().setVisible(false);
+            verificarAnchos(cuentas.getParent(), cuentas);
+            return null;
+        });
+    }
+
+    private void verificarAnchos(Parent root, TableView<?> tabla) {
+        if (root.getScene() == null) new Scene(root, 1920, 1080);
+        for (double ancho : new double[]{1920, 1280, 1920}) {
+            root.resize(ancho, 1080);
+            root.applyCss();
+            root.layout();
+            double disponible = new TableView.ResizeFeatures<>(tabla, null, 0.0).getContentWidth();
+            assertTrue(disponible > 0);
+            double esperado = disponible / tabla.getVisibleLeafColumns().size();
+            double total = 0;
+            for (var columna : tabla.getVisibleLeafColumns()) {
+                assertEquals(esperado, columna.getWidth(), 1.1, columna.getText());
+                total += columna.getWidth();
+            }
+            assertEquals(disponible, total, 1.1);
+        }
     }
 
     private Button guardar(FXMLLoader loader) {

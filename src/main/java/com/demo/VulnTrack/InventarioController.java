@@ -46,7 +46,7 @@ public final class InventarioController {
     private boolean configurado;
 
     @FXML private void initialize() {
-        if (Seguridad.es(Rol.USUARIO)) for (Button boton : List.of(agregar, editar, eliminar)) {
+        if (!Seguridad.es(Rol.TECNICO)) for (Button boton : List.of(agregar, editar, eliminar)) {
             boton.setVisible(false); boton.setManaged(false);
         }
         configurarColumna(columnaId, activo -> Long.toString(activo.id()));
@@ -62,7 +62,7 @@ public final class InventarioController {
         agregar.setDisable(!Seguridad.es(Rol.TECNICO));
         editar.disableProperty().bind(tabla.getSelectionModel().selectedItemProperty().isNull().or(new javafx.beans.property.SimpleBooleanProperty(!Seguridad.es(Rol.TECNICO))));
         eliminar.disableProperty().bind(tabla.getSelectionModel().selectedItemProperty().isNull().or(new javafx.beans.property.SimpleBooleanProperty(!Seguridad.es(Rol.TECNICO))));
-        tabla.setColumnResizePolicy(TableView.UNCONSTRAINED_RESIZE_POLICY);
+        ColumnasUniformes.configurar(tabla);
         FilteredList<Activo> filtrados = new FilteredList<>(activos);
         buscar.textProperty().addListener((observable, anterior, nuevo) -> {
             String texto = nuevo.strip().toLowerCase(Locale.ROOT);

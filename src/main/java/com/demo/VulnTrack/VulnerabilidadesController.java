@@ -1,8 +1,6 @@
 package com.demo.VulnTrack;
 import com.demo.VulnTrack.config.AppContext;
 import com.demo.VulnTrack.repository.IVulnerabilidadRepository;
-import com.demo.VulnTrack.service.CorreccionService;
-import com.demo.VulnTrack.service.ICorreccionService;
 import com.demo.VulnTrack.service.IVulnerabilidadService;
 
 import javafx.beans.property.*;
@@ -22,7 +20,7 @@ public final class VulnerabilidadesController {
  @FXML private BorderPane raiz;
  @FXML private Label contexto,aviso;
  @FXML private TextField buscar;
- @FXML private Button atras,adelante,agregar,editar,eliminar,actualizar,solicitarTicket,proponerCorreccion,revisarPropuestas;
+ @FXML private Button atras,adelante,agregar,editar,eliminar,actualizar;
  @FXML private TableView<Vulnerabilidad> tabla;
  @FXML private TableColumn<Vulnerabilidad,String> columnaId,columnaCve,columnaCwe,columnaTitulo,
          columnaSeveridad,columnaScore,columnaEstado,columnaFecha;
@@ -32,23 +30,28 @@ public final class VulnerabilidadesController {
  private IVulnerabilidadService service;
  private long swId;
  @FXML private void initialize() {
-  if(Seguridad.es(Rol.USUARIO))for(Button boton:List.of(agregar,editar,eliminar,solicitarTicket,proponerCorreccion,revisarPropuestas)){
-   boton.setVisible(false);boton.setManaged(false);
-  }
-  BooleanProperty soloLectura=new SimpleBooleanProperty(!Seguridad.es(Rol.TECNICO,Rol.ESPECIALISTA));
-  BooleanProperty noElimina=new SimpleBooleanProperty(!Seguridad.es(Rol.TECNICO));
-  actualizar.disableProperty().bind(ocupado);agregar.disableProperty().bind(ocupado.or(soloLectura));
-  editar.disableProperty().bind(ocupado.or(soloLectura).or(tabla.getSelectionModel().selectedItemProperty().isNull()));
-  eliminar.disableProperty().bind(ocupado.or(noElimina).or(tabla.getSelectionModel().selectedItemProperty().isNull()));
-  solicitarTicket.disableProperty().bind(ocupado.or(noElimina).or(tabla.getSelectionModel().selectedItemProperty().isNull()));
-  proponerCorreccion.disableProperty().bind(ocupado.or(noElimina).or(tabla.getSelectionModel().selectedItemProperty().isNull()));
-  revisarPropuestas.disableProperty().bind(ocupado.or(new SimpleBooleanProperty(!Seguridad.es(Rol.ESPECIALISTA))).or(tabla.getSelectionModel().selectedItemProperty().isNull()));
+  boolean tecnico = Seguridad.es(Rol.TECNICO);
+  boolean puedeEditar = Seguridad.es(Rol.TECNICO, Rol.ESPECIALISTA);
+  agregar.setVisible(tecnico);
+  agregar.setManaged(tecnico);
+  eliminar.setVisible(tecnico);
+  eliminar.setManaged(tecnico);
+  editar.setVisible(puedeEditar);
+  editar.setManaged(puedeEditar);
+
+  BooleanProperty sinGestion = new SimpleBooleanProperty(!tecnico);
+  BooleanProperty sinEdicion = new SimpleBooleanProperty(!puedeEditar);
+  var sinSeleccion = tabla.getSelectionModel().selectedItemProperty().isNull();
+  actualizar.disableProperty().bind(ocupado);
+  agregar.disableProperty().bind(ocupado.or(sinGestion));
+  editar.disableProperty().bind(ocupado.or(sinEdicion).or(sinSeleccion));
+  eliminar.disableProperty().bind(ocupado.or(sinGestion).or(sinSeleccion));
   tabla.disableProperty().bind(ocupado);
   columna(columnaId,v->Long.toString(v.id()));columna(columnaCve,Vulnerabilidad::cve);columna(columnaCwe,Vulnerabilidad::cwe);
   columna(columnaTitulo,Vulnerabilidad::titulo);columna(columnaSeveridad,v->v.severidad()==null?"Sin evaluar":v.severidad().toString());
   columna(columnaScore,v->v.score()==null?"Sin evaluación 4.0":v.score().toPlainString());columna(columnaEstado,v->v.estado().toString());
   columna(columnaFecha,v->v.fechaDeteccion().format(DateTimeFormatter.ofPattern("dd/MM/yyyy")));
-  tabla.setColumnResizePolicy(TableView.UNCONSTRAINED_RESIZE_POLICY);
+  ColumnasUniformes.configurar(tabla);
   FilteredList<Vulnerabilidad> filtrados=new FilteredList<>(datos);
   buscar.textProperty().addListener((o,a,n)->{String f=n.strip().toLowerCase(Locale.ROOT);
    filtrados.setPredicate(v->(v.id()+" "+v.cve()+" "+v.cwe()+" "+v.titulo()+" "+v.severidad()+" "+v.score()+" "+v.estado()+" "+v.fechaDeteccion()).toLowerCase(Locale.ROOT).contains(f));});
@@ -63,9 +66,6 @@ public final class VulnerabilidadesController {
   if(repository==null||ocupado.get())return;
   ejecutar(()->repository.listar(swId),lista->{datos.setAll(lista);cantidad();},"Consultando vulnerabilidades…");
  }
- @FXML private void solicitarTicket(){Vulnerabilidad v=tabla.getSelectionModel().getSelectedItem();if(v!=null)TicketDialog.crear(raiz.getScene().getWindow(),v.id(),()->aviso.setText("Ticket creado. Consulta su avance en Tickets."));}
- @FXML private void proponerCorreccion(){Vulnerabilidad v=tabla.getSelectionModel().getSelectedItem();if(v==null)return;String texto=Ui.comentario(raiz.getScene().getWindow(),"Proponer corrección del CVE");if(texto!=null)ejecutar(()->{AppContext.getInstance().getCorreccionService().proponer(v.id(),texto);return true;},r->aviso.setText("Propuesta registrada para revisión del Especialista."),"Registrando propuesta…");}
- @FXML private void revisarPropuestas(){Vulnerabilidad v=tabla.getSelectionModel().getSelectedItem();if(v==null)return;ICorreccionService service=AppContext.getInstance().getCorreccionService();ejecutar(()->service.listar(v.id()),lista->{ChoiceDialog<CorreccionService.Propuesta>d=new ChoiceDialog<>(lista.isEmpty()?null:lista.getFirst(),lista);d.initOwner(raiz.getScene().getWindow());d.setHeaderText("Revisa y aplica la corrección con Editar; luego registra la resolución.");Ui.tema(d.getDialogPane(),raiz.getScene().getWindow());d.showAndWait().ifPresent(p->{String res=Ui.comentario(raiz.getScene().getWindow(),p.texto()+" · Resolución");if(res!=null)ejecutar(()->{service.resolver(v.id(),p.id(),res);return true;},r->aviso.setText("Revisión registrada."),"Registrando revisión…");});},"Consultando propuestas…");}
  @FXML private void agregar(){new VulnerabilidadForm(raiz.getScene().getWindow(),service,swId,null).showAndWait().ifPresent(this::guardado);}
  @FXML private void editar(){Vulnerabilidad v=tabla.getSelectionModel().getSelectedItem();if(v!=null)new VulnerabilidadForm(raiz.getScene().getWindow(),service,swId,v).showAndWait().ifPresent(this::guardado);}
  private void guardado(Vulnerabilidad v){

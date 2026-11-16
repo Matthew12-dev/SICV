@@ -19,13 +19,15 @@ public final class LoginView {
  public static void principal(Stage stage){
   if(Sesion.exigir().cambiarClave()){Ui.cambiarClave(stage,()->principal(stage));if(Sesion.actual()!=null&&Sesion.actual().cambiarClave()){AppContext.getInstance().getAutenticacionService().salir();mostrar(stage);}return;}
   try{
-   Parent root;InventarioController controller=null;
-   if(Sesion.exigir().rol()==Rol.ESPECIALISTA)root=TicketsView.cargar();
-   else{FXMLLoader l=new FXMLLoader(LoginView.class.getResource("inventario-view.fxml"));
- l.setControllerFactory(AppContext.getInstance()::getController);root=l.load();controller=l.getController();}
-   Scene sc=crearEscena(stage,root);stage.setScene(sc);NavegacionVistas nav=NavegacionVistas.obtener(sc);
-   if(controller!=null){controller.configurarNavegacion(nav);controller.configurar(AppContext.getInstance().getInventarioService());}
-   else TicketsView.configurarNavegacion(root,nav);
+   FXMLLoader loader = new FXMLLoader(LoginView.class.getResource("inventario-view.fxml"));
+   AppContext app = AppContext.getInstance();
+   loader.setControllerFactory(app::getController);
+   Parent root = loader.load();
+   InventarioController controller = loader.getController();
+   Scene sc = crearEscena(stage, root);
+   stage.setScene(sc);
+   controller.configurarNavegacion(NavegacionVistas.obtener(sc));
+   controller.configurar(app.getInventarioService());
    sc.addEventFilter(javafx.scene.input.InputEvent.ANY,e->{if(Sesion.expirada()){AppContext.getInstance().getAutenticacionService().salir();mostrar(stage);e.consume();}else Sesion.actividad();});
    stage.setTitle("VulnTrack · "+Sesion.exigir().nombre()+" · "+Sesion.exigir().rol());stage.setMinWidth(900);stage.setMinHeight(600);stage.setMaximized(true);stage.show();
   }catch(IOException ex){Ui.error(stage,ex);}

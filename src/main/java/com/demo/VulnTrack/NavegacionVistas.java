@@ -21,7 +21,7 @@ public final class NavegacionVistas {
     private NavegacionVistas(Scene scene) {
         this.scene = scene;
         inventario = scene.getRoot();
-        historial.add(new Pagina(inventario, Seguridad.es(Rol.ESPECIALISTA)?"VulnTrack · Tickets":"VulnTrack — Inventario de activos"));
+        historial.add(new Pagina(inventario, "VulnTrack — Inventario de activos"));
         scene.addEventHandler(javafx.scene.input.KeyEvent.KEY_PRESSED, evento -> {
             if (evento.getCode() == javafx.scene.input.KeyCode.ESCAPE && indice != 0) {
                 irAlInicio(); evento.consume();

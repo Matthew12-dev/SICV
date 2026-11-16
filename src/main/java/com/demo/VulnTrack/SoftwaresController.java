@@ -40,7 +40,7 @@ public final class SoftwaresController {
     @FXML private ComboBox<String> categoria;
 
     @FXML private void initialize() {
-        if (Seguridad.es(Rol.USUARIO)) for (Button boton : List.of(agregar, editar, eliminar)) {
+        if (!Seguridad.es(Rol.TECNICO)) for (Button boton : List.of(agregar, editar, eliminar)) {
             boton.setVisible(false); boton.setManaged(false);
         }
         verVulnerabilidades.disableProperty().bind(ocupado.or(tabla.getSelectionModel().selectedItemProperty().isNull()));
@@ -54,7 +54,7 @@ public final class SoftwaresController {
         columna(columnaSwId, s -> Long.toString(s.swId()));
         columna(columnaCategoria, s -> s.categoria().toString()); columna(columnaNombre, Software::nombre);
         columna(columnaVersion, Software::version); columna(columnaEstado, Software::estado);
-        tabla.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN);
+        ColumnasUniformes.configurar(tabla);
         FilteredList<Software> filtrados = new FilteredList<>(softwares);
         categoria.getItems().add("Todas");
         for (CategoriaSoftware valor : CategoriaSoftware.values()) categoria.getItems().add(valor.toString());

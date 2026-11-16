@@ -40,7 +40,6 @@ public final class Ui {
  }
  public static GridPane formulario(){GridPane g=new GridPane();g.setHgap(12);g.setVgap(10);g.setPadding(new javafx.geometry.Insets(20));return g;}
  public static void campo(GridPane g,int fila,String texto,javafx.scene.Node control){g.add(new Label(texto),0,fila);g.add(control,1,fila);}
- public static String comentario(Window owner,String titulo){TextInputDialog d=new TextInputDialog();d.initOwner(owner);d.setTitle(titulo);d.setHeaderText("Indica el motivo o resultado de la operación");tema(d.getDialogPane(),owner);if(titulo.startsWith("RECHAZAR")||titulo.startsWith("CANCELAR")||titulo.startsWith("DEVOLVER"))temaEliminacion(d.getDialogPane(),owner);return d.showAndWait().orElse(null);}
  public static void protegerEscritura(Dialog<?> d){
   javafx.scene.Node guardar=d.getDialogPane().lookupButton(ButtonType.OK),cancelar=d.getDialogPane().lookupButton(ButtonType.CANCEL);
   if(cancelar!=null)cancelar.disableProperty().bind(guardar.disableProperty());

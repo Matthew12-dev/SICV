@@ -11,7 +11,6 @@
 <Label fx:id="contexto" wrapText="true"/>
 <HBox spacing="12"><TextField fx:id="buscar" promptText="Buscar vulnerabilidades…" HBox.hgrow="ALWAYS"/><Button styleClass="boton-azul" fx:id="actualizar" text="Actualizar" onAction="#actualizar"/></HBox>
 <HBox spacing="12"><Button styleClass="boton-verde" fx:id="agregar" text="+ Agregar vulnerabilidad" onAction="#agregar"/><Button styleClass="boton-azul" fx:id="editar" text="Editar" onAction="#editar"/><Button styleClass="boton-rojo" fx:id="eliminar" text="Eliminar" onAction="#eliminar"/></HBox>
-<FlowPane hgap="8" vgap="8"><Button styleClass="boton-verde" fx:id="solicitarTicket" text="Solicitar ticket de mitigación" onAction="#solicitarTicket"/><Button styleClass="boton-verde" fx:id="proponerCorreccion" text="Proponer corrección" onAction="#proponerCorreccion"/><Button styleClass="boton-azul" fx:id="revisarPropuestas" text="Revisar propuestas" onAction="#revisarPropuestas"/></FlowPane>
 <Label text="Escape: volver al inventario"/><Label fx:id="aviso" styleClass="aviso" wrapText="true"/>
 </VBox></top><center><TableView fx:id="tabla"><columns>
 <TableColumn fx:id="columnaId" text="V-ID" prefWidth="70"/>

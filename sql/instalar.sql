@@ -1,5 +1,5 @@
 :on error exit
-:setvar DatabaseName "VULNTRACK"
+:setvar DatabaseName "VULNTRACK_ITERACION5"
 -- Ejecutar desde la raíz del repositorio. En SSMS, habilitar modo SQLCMD
 -- y usar rutas absolutas en las instrucciones :r si el directorio es distinto.
 :r sql/instalacion/00_base-datos.sql

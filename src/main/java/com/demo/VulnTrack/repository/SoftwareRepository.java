@@ -1,13 +1,11 @@
 package com.demo.VulnTrack.repository;
 import com.demo.VulnTrack.Activo;
 import com.demo.VulnTrack.CategoriaSoftware;
-import com.demo.VulnTrack.Cuenta;
 import com.demo.VulnTrack.PersistenciaException;
 import com.demo.VulnTrack.Rol;
 import com.demo.VulnTrack.Seguridad;
 import com.demo.VulnTrack.Sesion;
 import com.demo.VulnTrack.Software;
-import com.demo.VulnTrack.Ticket;
 
 import com.demo.VulnTrack.config.DatabaseConfig;
 import java.sql.*;
@@ -19,10 +17,10 @@ public final class SoftwareRepository implements ISoftwareRepository, AutoClosea
  public SoftwareRepository(DatabaseConfig dbConfig){this.dbConfig=java.util.Objects.requireNonNull(dbConfig);}
  @Override public void close(){dbConfig.close();}
     @Override public List<Software> listarPorActivo(long activoId) {
-        Seguridad.activo(activoId); Cuenta usuario=Seguridad.cuenta();
+        Seguridad.activo(activoId);
         try (Connection c = dbConfig.getConnection(); PreparedStatement q = c.prepareStatement(
-                "SELECT ActivoId, SwId, Categoria, Nombre, Version, Estado FROM dbo.Software WHERE ActivoId=? AND (?<>'ESPECIALISTA' OR EXISTS(SELECT 1 FROM dbo.Ticket t JOIN dbo.Hallazgo h ON h.Id=t.HallazgoId WHERE h.SwId=dbo.Software.SwId AND t.EspecialistaId=?)) ORDER BY SwId")) {
-            q.setLong(1, activoId); q.setString(2,usuario.rol().name()); q.setLong(3,usuario.id());
+                "SELECT ActivoId, SwId, Categoria, Nombre, Version, Estado FROM dbo.Software WHERE ActivoId=? ORDER BY SwId")) {
+            q.setLong(1, activoId);
             try (ResultSet r = q.executeQuery()) {
                 List<Software> lista = new ArrayList<>();
                 while (r.next()) lista.add(new Software(r.getLong("ActivoId"), r.getLong("SwId"),

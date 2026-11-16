@@ -13,7 +13,7 @@ import java.sql.SQLException;
 import java.util.Properties;
 
 public class DatabaseConfig implements AutoCloseable {
-    private static final String URL = "jdbc:sqlserver://127.0.0.1:14330;databaseName=VULNTRACK;"
+    private static final String URL = "jdbc:sqlserver://127.0.0.1:14330;databaseName=VULNTRACK_ITERACION5;"
                 + "encrypt=true;trustServerCertificate=true;"
                 + "loginTimeout=5;socketTimeout=15000;applicationName=VulnTrack";
 

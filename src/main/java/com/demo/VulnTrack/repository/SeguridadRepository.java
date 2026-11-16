@@ -2,8 +2,6 @@ package com.demo.VulnTrack.repository;
 import com.demo.VulnTrack.Cuenta;
 import com.demo.VulnTrack.Rol;
 import com.demo.VulnTrack.Sesion;
-import com.demo.VulnTrack.Software;
-import com.demo.VulnTrack.Ticket;
 
 import com.demo.VulnTrack.config.DatabaseConfig;
 import java.sql.*;
@@ -16,7 +14,35 @@ public final class SeguridadRepository {
  }catch(SQLException ex){throw Sql.fallo(ex);}}
  public void rol(Rol... roles){Cuenta c=cuenta();for(Rol r:roles)if(c.rol()==r)return;throw new SecurityException("Tu rol no permite esta operación.");}
  public boolean es(Rol... roles){Cuenta c=Sesion.actual();if(c==null)return false;for(Rol r:roles)if(c.rol()==r)return true;return false;}
- public void activo(long id){Cuenta c=cuenta();try(Connection db=dbConfig.getConnection();PreparedStatement p=Sql.preparar(db,"SELECT 1 FROM dbo.Inventario WHERE Id=?",id);ResultSet r=p.executeQuery()){if(!r.next())throw new SecurityException("No tienes acceso al activo.");}catch(SQLException ex){throw Sql.fallo(ex);}}
- public void software(long id){Cuenta c=cuenta();try(Connection db=dbConfig.getConnection();PreparedStatement p=Sql.preparar(db,"SELECT 1 FROM dbo.Software s JOIN dbo.Inventario a ON a.Id=s.ActivoId WHERE s.SwId=? AND (?<>'ESPECIALISTA' OR EXISTS(SELECT 1 FROM dbo.Ticket t JOIN dbo.Hallazgo h ON h.Id=t.HallazgoId WHERE h.SwId=s.SwId AND t.EspecialistaId=?))",id,c.rol().name(),c.id());ResultSet r=p.executeQuery()){if(!r.next())throw new SecurityException("No tienes acceso al software.");}catch(SQLException ex){throw Sql.fallo(ex);}}
- public void hallazgo(long id){Cuenta c=cuenta();try(Connection db=dbConfig.getConnection();PreparedStatement p=Sql.preparar(db,"SELECT h.SwId FROM dbo.Hallazgo h WHERE h.Id=? AND (?<>'ESPECIALISTA' OR EXISTS(SELECT 1 FROM dbo.Ticket t WHERE t.HallazgoId=h.Id AND t.EspecialistaId=?))",id,c.rol().name(),c.id());ResultSet r=p.executeQuery()){if(!r.next())throw new SecurityException("No tienes acceso al hallazgo.");software(r.getLong(1));}catch(SQLException ex){throw Sql.fallo(ex);}}
+ public void activo(long id) {
+  exigirRegistro("SELECT 1 FROM dbo.Inventario WHERE Id=?", id, "No tienes acceso al activo.");
+ }
+
+ public void software(long id) {
+  exigirRegistro("""
+   SELECT 1 FROM dbo.Software s
+   JOIN dbo.Inventario a ON a.Id=s.ActivoId
+   WHERE s.SwId=?
+   """, id, "No tienes acceso al software.");
+ }
+
+ public void hallazgo(long id) {
+  exigirRegistro("""
+   SELECT 1 FROM dbo.Hallazgo h
+   JOIN dbo.Software s ON s.SwId=h.SwId
+   JOIN dbo.Inventario a ON a.Id=s.ActivoId
+   WHERE h.Id=?
+   """, id, "No tienes acceso al hallazgo.");
+ }
+
+ private void exigirRegistro(String consulta, long id, String mensaje) {
+  cuenta();
+  try (Connection db = dbConfig.getConnection();
+       PreparedStatement p = Sql.preparar(db, consulta, id);
+       ResultSet r = p.executeQuery()) {
+   if (!r.next()) throw new SecurityException(mensaje);
+  } catch (SQLException ex) {
+   throw Sql.fallo(ex);
+  }
+ }
 }
