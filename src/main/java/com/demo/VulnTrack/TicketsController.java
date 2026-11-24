@@ -21,6 +21,7 @@ public final class TicketsController {
  private boolean ocupado;
  @FXML private void initialize(){
   col("Ticket",t->""+t.id());col("V-ID",t->""+t.hallazgoId());col("Activo",Ticket::activo);col("Software",Ticket::software);col("Vulnerabilidad",Ticket::vulnerabilidad);col("Técnico",Ticket::tecnico);col("Especialista",Ticket::especialista);col("Estado",Ticket::estado);col("Prioridad",Ticket::prioridad);col("Fecha objetivo",t->t.fechaObjetivo().toString());
+  ColumnasUniformes.configurar(tabla);
   for(String accion:new String[]{"ACEPTAR","RECHAZAR","REASIGNAR","CANCELAR","INFORME","VALIDAR","DEVOLVER","REABRIR","DETALLE","ADJUNTOS","SOFTWARE"}){Button b=new Button(accion.replace('_',' '));
    Ui.colorBoton(b,switch(accion){
     case "ACEPTAR","INFORME","VALIDAR" -> "boton-verde";
@@ -52,5 +53,5 @@ public final class TicketsController {
   String comentario=Ui.comentario(raiz.getScene().getWindow(),accion+" · Ticket #"+t.id());if(comentario!=null)ejecutar(()->{service.transicion(t.id(),accion,comentario,null);return true;},r->actualizar());
  }
  private <T> void ejecutar(Supplier<T> accion,Consumer<T> fin){if(ocupado)return;ocupado=true;tabla.setDisable(true);permisos();aviso.setText("Procesando…");Ui.tarea(accion,r->{ocupado=false;tabla.setDisable(false);fin.accept(r);permisos();},ex->{ocupado=false;tabla.setDisable(false);aviso.setText(ex.getMessage());permisos();});}
- private void col(String titulo,Function<Ticket,String> dato){TableColumn<Ticket,String> c=new TableColumn<>(titulo);c.setPrefWidth(titulo.equals("Vulnerabilidad")?240:145);c.setCellValueFactory(v->new javafx.beans.property.ReadOnlyStringWrapper(dato.apply(v.getValue())));tabla.getColumns().add(c);}
+ private void col(String titulo,Function<Ticket,String> dato){TableColumn<Ticket,String> c=new TableColumn<>(titulo);c.setCellValueFactory(v->new javafx.beans.property.ReadOnlyStringWrapper(dato.apply(v.getValue())));tabla.getColumns().add(c);}
 }

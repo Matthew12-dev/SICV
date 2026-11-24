@@ -519,13 +519,13 @@ class VistasFxmlTest {
             return null;
         });
     }
-    @Test void usuarioConsultaYEspecialistaSoloEditaHallazgos() throws Exception {
+    @Test void usuarioTieneVistasSoloLecturaYEspecialistaNoGestionaInventario() throws Exception {
         fx(()->{
             Sesion.iniciar(new Cuenta(1,"usuario","Usuario","usuario@vulntrack.test",Rol.USUARIO,false,false,""));
             FXMLLoader a=new FXMLLoader(HelloApplication.class.getResource("inventario-view.fxml"));
  a.setControllerFactory(AppContext.getInstance()::getController);a.load();assertTrue(((Button)a.getNamespace().get("agregar")).isDisabled());
             FXMLLoader v=new FXMLLoader(HelloApplication.class.getResource("vulnerabilidades-view.fxml"));
- v.setControllerFactory(AppContext.getInstance()::getController);v.load();assertTrue(((Button)v.getNamespace().get("agregar")).isDisabled());
+ v.setControllerFactory(AppContext.getInstance()::getController);v.load();assertTrue(((Button)v.getNamespace().get("agregar")).isDisabled());assertTrue(((Button)v.getNamespace().get("solicitarTicket")).isDisabled());
             FXMLLoader lecturaSw=new FXMLLoader(HelloApplication.class.getResource("softwares-view.fxml"));
  lecturaSw.setControllerFactory(AppContext.getInstance()::getController);lecturaSw.load();
             for(FXMLLoader vista:java.util.List.of(a,lecturaSw,v)){
@@ -549,18 +549,9 @@ class VistasFxmlTest {
             FXMLLoader sw=new FXMLLoader(HelloApplication.class.getResource("softwares-view.fxml"));
  sw.setControllerFactory(AppContext.getInstance()::getController);sw.load();assertTrue(((Button)sw.getNamespace().get("agregar")).isDisabled());
             FXMLLoader vi=new FXMLLoader(HelloApplication.class.getResource("vulnerabilidades-view.fxml"));
-            vi.setControllerFactory(AppContext.getInstance()::getController);
-            vi.load();
-            assertTrue(((Button) vi.getNamespace().get("agregar")).isDisabled());
-            assertTrue(((Button) vi.getNamespace().get("eliminar")).isDisabled());
-            assertTrue(((Button) vi.getNamespace().get("editar")).isVisible());
-            @SuppressWarnings("unchecked")
-            TableView<Vulnerabilidad> hallazgos = (TableView<Vulnerabilidad>) vi.getNamespace().get("tabla");
-            hallazgos.setItems(javafx.collections.FXCollections.observableArrayList(
-                    new Vulnerabilidad(1, 1, 1, "", "", "Hallazgo", null, null,
-                            EstadoVulnerabilidad.NO_MITIGADO, java.time.LocalDate.now(), null)));
-            hallazgos.getSelectionModel().select(0);
-            assertFalse(((Button) vi.getNamespace().get("editar")).isDisabled());
+ vi.setControllerFactory(AppContext.getInstance()::getController);vi.load();assertFalse(((Button)vi.getNamespace().get("agregar")).isDisabled());
+            FXMLLoader tickets=new FXMLLoader(HelloApplication.class.getResource("tickets-view.fxml"));
+ tickets.setControllerFactory(AppContext.getInstance()::getController);tickets.load();assertTrue(tickets.getController() instanceof TicketsController);
             return null;
         });
     }
@@ -611,7 +602,7 @@ class VistasFxmlTest {
     @Test void tablasRepartenTodoElAnchoEnFullHdYAlRedimensionar() throws Exception {
         fx(() -> {
             for (String archivo : java.util.List.of("inventario-view.fxml", "softwares-view.fxml",
-                    "vulnerabilidades-view.fxml")) {
+                    "vulnerabilidades-view.fxml", "tickets-view.fxml")) {
                 FXMLLoader loader = new FXMLLoader(HelloApplication.class.getResource(archivo));
                 loader.setControllerFactory(AppContext.getInstance()::getController);
                 Parent root = loader.load();

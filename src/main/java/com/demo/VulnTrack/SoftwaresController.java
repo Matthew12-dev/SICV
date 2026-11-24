@@ -40,7 +40,7 @@ public final class SoftwaresController {
     @FXML private ComboBox<String> categoria;
 
     @FXML private void initialize() {
-        if (!Seguridad.es(Rol.TECNICO)) for (Button boton : List.of(agregar, editar, eliminar)) {
+        if (Seguridad.es(Rol.USUARIO)) for (Button boton : List.of(agregar, editar, eliminar)) {
             boton.setVisible(false); boton.setManaged(false);
         }
         verVulnerabilidades.disableProperty().bind(ocupado.or(tabla.getSelectionModel().selectedItemProperty().isNull()));

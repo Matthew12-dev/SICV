@@ -7,7 +7,17 @@ final class PruebasSql {
   ejecutar(sql);
  }
  static void limpiarCuenta(long id)throws Exception{if(id>0)ejecutar("SET QUOTED_IDENTIFIER ON; DELETE dbo.CuentaArea WHERE CuentaId="+id+"; DELETE dbo.Cuenta WHERE Id="+id+";");}
- private static void ejecutar(String sql)throws Exception{
-  Process p=new ProcessBuilder("sqlcmd","-S",".\\CIB02SQLSERVER","-E","-C","-b","-Q","USE VULNTRACK; "+sql).redirectErrorStream(true).start();String salida=new String(p.getInputStream().readAllBytes(),java.nio.charset.StandardCharsets.UTF_8);if(p.waitFor()!=0)throw new AssertionError("No se pudieron limpiar los datos de prueba: "+salida);
+ private static void ejecutar(String sql) throws Exception {
+  String base;
+  try (var conexion = new com.demo.VulnTrack.config.DatabaseConfig().getConnection()) {
+   base = conexion.getCatalog();
+  }
+  String servidor = System.getenv().getOrDefault("VULNTRACK_SQL_ADMIN_SERVER", "lpc:.\\CIB02SQLSERVER");
+  Process proceso = new ProcessBuilder("sqlcmd", "-S", servidor, "-E", "-C", "-b",
+    "-d", base, "-Q", sql).redirectErrorStream(true).start();
+  String salida = new String(proceso.getInputStream().readAllBytes(), java.nio.charset.StandardCharsets.UTF_8);
+  if (proceso.waitFor() != 0) {
+   throw new AssertionError("No se pudieron limpiar los datos de prueba: " + salida);
+  }
  }
 }

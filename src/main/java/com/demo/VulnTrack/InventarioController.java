@@ -46,7 +46,7 @@ public final class InventarioController {
     private boolean configurado;
 
     @FXML private void initialize() {
-        if (!Seguridad.es(Rol.TECNICO)) for (Button boton : List.of(agregar, editar, eliminar)) {
+        if (Seguridad.es(Rol.USUARIO)) for (Button boton : List.of(agregar, editar, eliminar)) {
             boton.setVisible(false); boton.setManaged(false);
         }
         configurarColumna(columnaId, activo -> Long.toString(activo.id()));
