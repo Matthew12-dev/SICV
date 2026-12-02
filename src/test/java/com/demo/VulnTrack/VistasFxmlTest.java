@@ -621,6 +621,23 @@ class VistasFxmlTest {
         });
     }
 
+    @Test void inicioDeSesionInformaCamposVaciosSinConsultarLaBase() throws Exception {
+        fx(() -> {
+            FXMLLoader loader = new FXMLLoader(HelloApplication.class.getResource("login-view.fxml"));
+            loader.setControllerFactory(AppContext.getInstance()::getController);
+            loader.load();
+            TextField usuario = (TextField) loader.getNamespace().get("usuario");
+            PasswordField clave = (PasswordField) loader.getNamespace().get("clave");
+            Label error = (Label) loader.getNamespace().get("error");
+            usuario.fireEvent(new javafx.event.ActionEvent());
+            assertEquals("Ingresa tu usuario o correo.", error.getText());
+            usuario.setText("tecnico");
+            clave.fireEvent(new javafx.event.ActionEvent());
+            assertEquals("Ingresa tu contraseña.", error.getText());
+            return null;
+        });
+    }
+
     private void verificarAnchos(Parent root, TableView<?> tabla) {
         if (root.getScene() == null) new Scene(root, 1920, 1080);
         for (double ancho : new double[]{1920, 1280, 1920}) {
