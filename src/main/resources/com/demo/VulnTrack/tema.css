@@ -71,15 +71,46 @@
     -fx-border-color: transparent;
     -fx-cursor: hand;
 }
+
 .button:hover,
-.button.boton-azul:hover { -fx-background-color: #1d4ed8; }
+.button.boton-azul:hover {
+    -fx-background-color: #1d4ed8;
+}
+
 .button:pressed,
-.button.boton-azul:pressed { -fx-background-color: #1e40af; }
-.button.boton-verde { -fx-background-color: #15803d; }
-.button.boton-verde:hover { -fx-background-color: #166534; }
-.button.boton-verde:pressed { -fx-background-color: #14532d; }
-.button.boton-rojo { -fx-background-color: #b91c1c; }
-.button.boton-rojo:hover { -fx-background-color: #991b1b; }
-.button.boton-rojo:pressed { -fx-background-color: #7f1d1d; }
-.button:focused { -fx-border-color: #93c5fd; }
-.button:disabled { -fx-opacity: 0.45; -fx-cursor: default; }
+.button.boton-azul:pressed {
+    -fx-background-color: #1e40af;
+}
+
+.button.boton-verde {
+    -fx-background-color: #15803d;
+}
+
+.button.boton-verde:hover {
+    -fx-background-color: #166534;
+}
+
+.button.boton-verde:pressed {
+    -fx-background-color: #14532d;
+}
+
+.button.boton-rojo {
+    -fx-background-color: #b91c1c;
+}
+
+.button.boton-rojo:hover {
+    -fx-background-color: #991b1b;
+}
+
+.button.boton-rojo:pressed {
+    -fx-background-color: #7f1d1d;
+}
+
+.button:focused {
+    -fx-border-color: #93c5fd;
+}
+
+.button:disabled {
+    -fx-opacity: 0.45;
+    -fx-cursor: default;
+}

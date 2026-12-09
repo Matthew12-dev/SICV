@@ -12,54 +12,69 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 
-<BorderPane fx:id="raiz" prefHeight="620.0" prefWidth="1050.0" styleClass="modo-oscuro" stylesheets="@tema.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.demo.VulnTrack.InventarioController">
- <padding><Insets bottom="24.0" left="24.0" right="24.0" top="24.0" /></padding>
- <top>
-  <VBox spacing="10.0">
-   <padding><Insets bottom="20.0" /></padding>
-   <children>
-    <fx:include source="session-bar.fxml"/>
-   <HBox spacing="8.0">
-    <Button styleClass="boton-azul" fx:id="atras" text="←" disable="true" accessibleText="Retroceder">
-     <tooltip><Tooltip text="Retroceder"/></tooltip>
-    </Button>
-    <Button styleClass="boton-azul" fx:id="adelante" text="→" disable="true" accessibleText="Avanzar">
-     <tooltip><Tooltip text="Avanzar"/></tooltip>
-    </Button>
-   </HBox>
-    <Label style="-fx-font-size: 26px; -fx-font-weight: bold;" text="VulnTrack · Inventario" />
-    <Label text="Registra y consulta los equipos de tu organización." />
-    <Label fx:id="aviso" styleClass="aviso" text="Los activos se guardan en SQL Server · VULNTRACK · Inventario." wrapText="true" />
-    <HBox fx:id="herramientas" alignment="CENTER_LEFT" spacing="12.0">
-     <children>
-      <TextField fx:id="buscar" promptText="Buscar activos…" HBox.hgrow="ALWAYS" />
-      <Button styleClass="boton-verde" fx:id="agregar" onAction="#agregarActivo" text="+ Agregar activo" />
-      <Button styleClass="boton-azul" fx:id="editar" onAction="#editarActivo" text="Editar activo" />
-      <Button styleClass="boton-rojo" fx:id="eliminar" onAction="#eliminarActivo" text="Eliminar activo" />
-      <Button styleClass="boton-azul" onAction="#actualizar" text="Actualizar" />
-      <CheckBox fx:id="modoOscuro" onAction="#cambiarTema" selected="true" text="Modo oscuro" />
-     </children>
-    </HBox>
-    <HBox spacing="12.0">
-     <Button styleClass="boton-azul" fx:id="verSoftwares" onAction="#verSoftwares" text="Ver software" />
-    </HBox>
-   </children>
-  </VBox>
- </top>
- <center>
-  <TableView fx:id="tabla">
-   <columns>
-    <TableColumn fx:id="columnaId" text="ID" />
-    <TableColumn fx:id="columnaArea" text="Área" prefWidth="140.0" />
-    <TableColumn fx:id="columnaAreaId" text="Área ID" prefWidth="100.0" />
-    <TableColumn fx:id="columnaHostname" text="Hostname" />
-    <TableColumn fx:id="columnaIp" text="Dirección IPv4" />
-    <TableColumn fx:id="columnaMac" text="Dirección MAC" prefWidth="160.0" />
-    <TableColumn fx:id="columnaTipo" text="Tipo" />
-    <TableColumn fx:id="columnaResponsable" text="Responsable" />
-    <TableColumn fx:id="columnaSerial" text="Serial" prefWidth="140.0" />
-   </columns>
-   <placeholder><Label text="No hay activos que mostrar. Presiona en «Agregar activo» para comenzar." /></placeholder>
-  </TableView>
- </center>
+<BorderPane fx:id="raiz" prefHeight="620.0" prefWidth="1050.0" styleClass="modo-oscuro" stylesheets="@tema.css"
+            xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.demo.VulnTrack.InventarioController">
+    <padding>
+        <Insets bottom="24.0" left="24.0" right="24.0" top="24.0"/>
+    </padding>
+    <top>
+        <VBox spacing="10.0">
+            <padding>
+                <Insets bottom="20.0"/>
+            </padding>
+            <children>
+                <fx:include source="session-bar.fxml"/>
+                <HBox spacing="8.0">
+                    <Button styleClass="boton-azul" fx:id="atras" text="←" disable="true" accessibleText="Retroceder">
+                        <tooltip>
+                            <Tooltip text="Retroceder"/>
+                        </tooltip>
+                    </Button>
+                    <Button styleClass="boton-azul" fx:id="adelante" text="→" disable="true" accessibleText="Avanzar">
+                        <tooltip>
+                            <Tooltip text="Avanzar"/>
+                        </tooltip>
+                    </Button>
+                </HBox>
+                <Label style="-fx-font-size: 26px; -fx-font-weight: bold;" text="VulnTrack · Inventario"/>
+                <Label text="Registra y consulta los equipos de tu organización."/>
+                <Label fx:id="aviso" styleClass="aviso"
+                       text="Los activos se guardan en SQL Server · VULNTRACK · Inventario." wrapText="true"/>
+                <HBox fx:id="herramientas" alignment="CENTER_LEFT" spacing="12.0">
+                    <children>
+                        <TextField fx:id="buscar" promptText="Buscar activos…" HBox.hgrow="ALWAYS"/>
+                        <Button styleClass="boton-verde" fx:id="agregar" onAction="#agregarActivo"
+                                text="+ Agregar activo"/>
+                        <Button styleClass="boton-azul" fx:id="editar" onAction="#editarActivo" text="Editar activo"/>
+                        <Button styleClass="boton-rojo" fx:id="eliminar" onAction="#eliminarActivo"
+                                text="Eliminar activo"/>
+                        <Button styleClass="boton-azul" onAction="#actualizar" text="Actualizar"/>
+                        <CheckBox fx:id="modoOscuro" onAction="#cambiarTema" selected="true" text="Modo oscuro"/>
+                    </children>
+                </HBox>
+                <HBox spacing="12.0">
+                    <Button styleClass="boton-azul" fx:id="verSoftwares" onAction="#verSoftwares" text="Ver software"/>
+                </HBox>
+            </children>
+        </VBox>
+    </top>
+    <center>
+        <TableView fx:id="tabla">
+            <columns>
+                <TableColumn fx:id="columnaId" text="ID"/>
+                <TableColumn fx:id="columnaArea" text="Área" prefWidth="140.0"/>
+                <TableColumn fx:id="columnaAreaId" text="Área ID" prefWidth="100.0"/>
+                <TableColumn fx:id="columnaHostname" text="Hostname"/>
+                <TableColumn fx:id="columnaIp" text="Dirección IPv4"/>
+                <TableColumn fx:id="columnaMac" text="Dirección MAC" prefWidth="160.0"/>
+                <TableColumn fx:id="columnaTipo" text="Tipo"/>
+                <TableColumn fx:id="columnaResponsable" text="Responsable"/>
+                <TableColumn fx:id="columnaSerial" text="Serial" prefWidth="140.0"/>
+            </columns>
+            <placeholder>
+                <Label text="No hay activos que mostrar. Presiona en «Agregar activo» para comenzar."/>
+            </placeholder>
+        </TableView>
+    </center>
 </BorderPane>

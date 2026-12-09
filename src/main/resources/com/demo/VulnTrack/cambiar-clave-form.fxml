@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<GridPane hgap="12" vgap="10" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1">
+    <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
+    <Label text="Contraseña actual" GridPane.rowIndex="0"/>
+    <PasswordField fx:id="anterior" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+    <Label text="Nueva (12–128 caracteres)" GridPane.rowIndex="1"/>
+    <PasswordField fx:id="nueva" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+    <Label text="Repite la nueva" GridPane.rowIndex="2"/>
+    <PasswordField fx:id="repetir" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+    <Label fx:id="error" wrapText="true" maxWidth="400" GridPane.rowIndex="3" GridPane.columnSpan="2"/>
+</GridPane>

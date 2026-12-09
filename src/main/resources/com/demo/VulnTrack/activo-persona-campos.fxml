@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<GridPane hgap="12" vgap="10" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1">
+    <Label text="Función" GridPane.rowIndex="0"/>
+    <TextField fx:id="funcion" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+    <Label text="Contacto laboral" GridPane.rowIndex="1"/>
+    <TextField fx:id="contacto" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+    <Label text="Cuenta" GridPane.rowIndex="2"/>
+    <ComboBox fx:id="cuenta" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+</GridPane>

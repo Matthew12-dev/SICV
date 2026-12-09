@@ -3,38 +3,49 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 <DialogPane fx:id="panel" headerText="Registra un equipo en el inventario" stylesheets="@tema.css"
- xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
- fx:controller="com.demo.VulnTrack.AgregarActivoController">
- <content>
-  <GridPane fx:id="formulario" hgap="14.0" vgap="14.0">
-   <padding><Insets top="20.0" right="20.0" bottom="20.0" left="20.0"/></padding>
-   <columnConstraints>
-    <ColumnConstraints minWidth="120.0"/>
-    <ColumnConstraints minWidth="240.0" hgrow="ALWAYS"/>
-   </columnConstraints>
-   <children>
-    <Label text="Hostname *" GridPane.rowIndex="0"/>
-    <TextField fx:id="hostname" promptText="Ej.: servidor-web-01" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
-    <Label text="Dirección IPv4 *" GridPane.rowIndex="1"/>
-    <TextField fx:id="ip" promptText="Ej.: 192.168.1.50" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
-    <Label text="Tipo *" GridPane.rowIndex="2"/>
-    <ComboBox fx:id="tipo" promptText="Selecciona un tipo" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
-    <Label text="Responsable *" GridPane.rowIndex="3"/>
-    <TextField fx:id="responsable" promptText="Nombre del responsable" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
-    <Label text="Dirección MAC" GridPane.rowIndex="4"/>
-    <TextField fx:id="mac" promptText="AA:BB:CC:DD:EE:FF" GridPane.columnIndex="1" GridPane.rowIndex="4"/>
-    <Label text="Serial" GridPane.rowIndex="5"/>
-    <TextField fx:id="serial" promptText="Número de serie" GridPane.columnIndex="1" GridPane.rowIndex="5"/>
-    <Label text="Área" GridPane.rowIndex="6"/>
-    <TextField fx:id="area" promptText="Ej.: Tecnología" GridPane.columnIndex="1" GridPane.rowIndex="6"/>
-    <Label text="Área ID" GridPane.rowIndex="7"/>
-    <TextField fx:id="areaId" promptText="Ej.: TI-001" GridPane.columnIndex="1" GridPane.rowIndex="7"/>
-    <Label fx:id="error" wrapText="true" maxWidth="400.0" styleClass="error-validacion" GridPane.columnSpan="2" GridPane.rowIndex="8"/>
-   </children>
-  </GridPane>
- </content>
- <buttonTypes>
-  <ButtonType fx:id="guardar" text="Guardar" buttonData="OK_DONE"/>
-  <ButtonType fx:id="cancelar" text="Cancelar" buttonData="CANCEL_CLOSE"/>
- </buttonTypes>
+            xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.demo.VulnTrack.AgregarActivoController">
+    <content>
+        <GridPane fx:id="formulario" hgap="14.0" vgap="14.0">
+            <padding>
+                <Insets top="20.0" right="20.0" bottom="20.0" left="20.0"/>
+            </padding>
+            <columnConstraints>
+                <ColumnConstraints minWidth="120.0"/>
+                <ColumnConstraints minWidth="240.0" hgrow="ALWAYS"/>
+            </columnConstraints>
+            <children>
+                <Label text="Hostname *" GridPane.rowIndex="0"/>
+                <TextField fx:id="hostname" promptText="Ej.: servidor-web-01" GridPane.columnIndex="1"
+                           GridPane.rowIndex="0"/>
+                <Label text="Dirección IPv4" GridPane.rowIndex="1"/>
+                <TextField fx:id="ip" promptText="Ej.: 192.168.1.50" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+                <Label text="Tipo *" GridPane.rowIndex="2"/>
+                <ComboBox fx:id="tipo" promptText="Selecciona un tipo" maxWidth="Infinity" GridPane.columnIndex="1"
+                          GridPane.rowIndex="2"/>
+                <Label text="Responsable *" GridPane.rowIndex="3"/>
+                <TextField fx:id="responsable" promptText="Nombre del responsable" GridPane.columnIndex="1"
+                           GridPane.rowIndex="3"/>
+                <Label text="Dirección MAC" GridPane.rowIndex="4"/>
+                <TextField fx:id="mac" promptText="AA:BB:CC:DD:EE:FF" GridPane.columnIndex="1" GridPane.rowIndex="4"/>
+                <Label text="Serial" GridPane.rowIndex="5"/>
+                <TextField fx:id="serial" promptText="Número de serie" GridPane.columnIndex="1" GridPane.rowIndex="5"/>
+                <Label text="Área" GridPane.rowIndex="6"/>
+                <TextField fx:id="area" promptText="Ej.: Tecnología" GridPane.columnIndex="1" GridPane.rowIndex="6"/>
+                <Label text="Área ID" GridPane.rowIndex="7"/>
+                <HBox spacing="8" GridPane.columnIndex="1" GridPane.rowIndex="7">
+                    <TextField fx:id="areaId" promptText="Ej.: TI-001" HBox.hgrow="ALWAYS"/>
+                    <Button text="Elegir área" onAction="#buscarArea" styleClass="boton-azul"/>
+                </HBox>
+                <Label text="Ingresa al menos una dirección IPv4 o MAC." wrapText="true"
+                       GridPane.columnSpan="2" GridPane.rowIndex="8"/>
+                <Label fx:id="error" wrapText="true" maxWidth="400.0" styleClass="error-validacion"
+                       GridPane.columnSpan="2" GridPane.rowIndex="9"/>
+            </children>
+        </GridPane>
+    </content>
+    <buttonTypes>
+        <ButtonType fx:id="guardar" text="Guardar" buttonData="OK_DONE"/>
+        <ButtonType fx:id="cancelar" text="Cancelar" buttonData="CANCEL_CLOSE"/>
+    </buttonTypes>
 </DialogPane>

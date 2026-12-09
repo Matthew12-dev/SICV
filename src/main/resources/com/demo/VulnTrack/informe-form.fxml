@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<ScrollPane fitToWidth="true" prefViewportWidth="800" prefViewportHeight="600" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1">
+    <content>
+        <GridPane fx:id="campos" hgap="12" vgap="10">
+            <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
+            <columnConstraints>
+                <ColumnConstraints percentWidth="28"/>
+                <ColumnConstraints percentWidth="72" hgrow="ALWAYS" fillWidth="true"/>
+            </columnConstraints>
+            <Label fx:id="contexto" wrapText="true" minWidth="0" maxWidth="Infinity" GridPane.rowIndex="0" GridPane.columnSpan="2"/>
+            <Label wrapText="true" minWidth="0" text="Acción *" GridPane.rowIndex="1"/>
+            <ComboBox fx:id="accion" maxWidth="Infinity" minWidth="0" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+            <Label wrapText="true" minWidth="0" text="Detalle de intervención *" GridPane.rowIndex="2"/>
+            <TextArea fx:id="detalle" wrapText="true" prefRowCount="4" prefColumnCount="50" minWidth="0" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+            <Label wrapText="true" minWidth="0" text="Versión anterior (si aplica)" GridPane.rowIndex="3"/>
+            <TextField fx:id="anterior" minWidth="0" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+            <Label wrapText="true" minWidth="0" text="Versión posterior (si aplica)" GridPane.rowIndex="4"/>
+            <TextField fx:id="posterior" minWidth="0" GridPane.columnIndex="1" GridPane.rowIndex="4"/>
+            <Label wrapText="true" minWidth="0" text="Fecha de intervención *" GridPane.rowIndex="5"/>
+            <DatePicker fx:id="fecha" editable="false" minWidth="0" GridPane.columnIndex="1" GridPane.rowIndex="5"/>
+            <Label wrapText="true" minWidth="0" text="Método de verificación *" GridPane.rowIndex="6"/>
+            <TextArea fx:id="metodo" wrapText="true" prefRowCount="4" prefColumnCount="50" minWidth="0" GridPane.columnIndex="1" GridPane.rowIndex="6"/>
+            <Label wrapText="true" minWidth="0" text="Resultado de verificación *" GridPane.rowIndex="7"/>
+            <TextArea fx:id="resultado" wrapText="true" prefRowCount="4" prefColumnCount="50" minWidth="0" GridPane.columnIndex="1" GridPane.rowIndex="7"/>
+            <Label wrapText="true" minWidth="0" text="Limitaciones y riesgo residual *" GridPane.rowIndex="8"/>
+            <TextArea fx:id="riesgo" wrapText="true" prefRowCount="4" prefColumnCount="50" minWidth="0" GridPane.columnIndex="1" GridPane.rowIndex="8"/>
+            <Label wrapText="true" minWidth="0" text="Evidencia / referencia *" GridPane.rowIndex="9"/>
+            <TextArea fx:id="evidencia" wrapText="true" prefRowCount="4" prefColumnCount="50" minWidth="0" GridPane.columnIndex="1" GridPane.rowIndex="9"/>
+            <Label text="Adjuntos · hasta 5 MB por archivo" wrapText="true" minWidth="0" GridPane.rowIndex="10"/>
+            <VBox spacing="8" minWidth="0" GridPane.rowIndex="10" GridPane.columnIndex="1">
+                <HBox spacing="8">
+                    <Button fx:id="adjuntar" text="Elegir archivos"/>
+                    <Button fx:id="quitar" text="Quitar archivos" disable="true"/>
+                </HBox>
+                <Label fx:id="nombre" text="Se guardará la referencia como evidencia si no adjuntas archivos." wrapText="true" minWidth="0"/>
+            </VBox>
+            <Label fx:id="error" wrapText="true" minWidth="0" maxWidth="Infinity" GridPane.rowIndex="11" GridPane.columnSpan="2"/>
+        </GridPane>
+    </content>
+</ScrollPane>

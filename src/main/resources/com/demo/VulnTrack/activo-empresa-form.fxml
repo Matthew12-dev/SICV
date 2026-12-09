@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<GridPane hgap="12" vgap="10" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1">
+    <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
+    <Label text="Nombre" GridPane.rowIndex="0"/>
+    <TextField fx:id="nombre" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+    <Label text="Área" GridPane.rowIndex="1"/>
+    <ComboBox fx:id="area" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+    <Label text="Responsable" GridPane.rowIndex="2"/>
+    <TextField fx:id="responsable" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+    <Label text="Estado" GridPane.rowIndex="3"/>
+    <ComboBox fx:id="estado" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+    <Label text="Criticidad" GridPane.rowIndex="4"/>
+    <ComboBox fx:id="criticidad" GridPane.columnIndex="1" GridPane.rowIndex="4"/>
+    <VBox fx:id="camposEspecificos" GridPane.rowIndex="5" GridPane.columnSpan="2"/>
+    <Label fx:id="error" wrapText="true" maxWidth="460" styleClass="error-validacion" GridPane.rowIndex="6" GridPane.columnSpan="2"/>
+</GridPane>

@@ -1,4 +1,5 @@
 package com.demo.VulnTrack;
+
 import java.io.IOException;
 
 @FunctionalInterface

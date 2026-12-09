@@ -2,33 +2,62 @@
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
-<DialogPane fx:id="panel" stylesheets="@tema.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.demo.VulnTrack.VulnerabilidadFormController">
- <content><ScrollPane fitToWidth="true" prefViewportHeight="500" prefViewportWidth="650"><content><GridPane fx:id="formulario" hgap="14" vgap="12">
- <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
- <columnConstraints><ColumnConstraints minWidth="170"/><ColumnConstraints minWidth="290" hgrow="ALWAYS"/></columnConstraints>
- <Label fx:id="contexto" GridPane.columnSpan="2" GridPane.rowIndex="0"/>
-<Label text="CVE" GridPane.rowIndex="1"/>
-<HBox spacing="8" GridPane.columnIndex="1" GridPane.rowIndex="1">
- <TextField fx:id="cve" promptText="Ej.: CVE-2024-3094" HBox.hgrow="ALWAYS"/>
- <Button styleClass="boton-azul" fx:id="consultar" text="Consultar CVE" onAction="#consultarCve"/>
-</HBox>
-<Label text="CWE" GridPane.rowIndex="2"/>
-<TextField fx:id="cwe" GridPane.columnIndex="1" GridPane.rowIndex="2" promptText="Ej.: CWE-79"/>
-<Label text="Título *" GridPane.rowIndex="3"/>
-<TextField fx:id="titulo" GridPane.columnIndex="1" GridPane.rowIndex="3" promptText="Título de la vulnerabilidad"/>
-<Label text="Severidad" GridPane.rowIndex="4"/>
-<ComboBox fx:id="severidad" GridPane.columnIndex="1" GridPane.rowIndex="4"/>
-<Label text="CVSS 4.0 Score" GridPane.rowIndex="5"/>
-<TextField fx:id="score" GridPane.columnIndex="1" GridPane.rowIndex="5" promptText="Opcional · 0 a 10 · un decimal"/>
-<Label text="Estado *" GridPane.rowIndex="6"/>
-<ComboBox fx:id="estado" GridPane.columnIndex="1" GridPane.rowIndex="6"/>
-<Label text="Fecha de detección *" GridPane.rowIndex="7"/>
-<DatePicker fx:id="fecha" GridPane.columnIndex="1" GridPane.rowIndex="7"/>
-<Label text="Evaluación NVD" GridPane.rowIndex="8"/>
-<ComboBox fx:id="evaluaciones" promptText="Selecciona una evaluación CVSS 4.0" maxWidth="430" GridPane.columnIndex="1" GridPane.rowIndex="8"/>
-<Label fx:id="procedenciaInfo" wrapText="true" maxWidth="600" GridPane.columnSpan="2" GridPane.rowIndex="9"/>
-<TextArea fx:id="vector" editable="false" wrapText="true" prefRowCount="2" maxWidth="600" promptText="Vector CVSS 4.0 de la evaluación seleccionada" GridPane.columnSpan="2" GridPane.rowIndex="10"/>
-<Label fx:id="consultaInfo" wrapText="true" maxWidth="600" styleClass="aviso" GridPane.columnSpan="2" GridPane.rowIndex="11"/>
-<Label text="CVE y CWE son opcionales. Los datos descriptivos de un CVE se comparten entre instalaciones; el estado y la fecha pertenecen a este software." wrapText="true" maxWidth="480" GridPane.columnSpan="2" GridPane.rowIndex="12"/>
-<Label fx:id="error" styleClass="error-validacion" wrapText="true" maxWidth="480" GridPane.columnSpan="2" GridPane.rowIndex="13"/>
-</GridPane></content></ScrollPane></content><buttonTypes><ButtonType fx:id="guardar" text="Guardar" buttonData="OK_DONE"/><ButtonType fx:id="cancelar" text="Cancelar" buttonData="CANCEL_CLOSE"/></buttonTypes></DialogPane>
+<DialogPane fx:id="panel" stylesheets="@tema.css" xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.demo.VulnTrack.VulnerabilidadFormController">
+    <content>
+        <ScrollPane fitToWidth="true" prefViewportHeight="500" prefViewportWidth="650">
+            <content>
+                <GridPane fx:id="formulario" hgap="14" vgap="12">
+                    <padding>
+                        <Insets top="20" right="20" bottom="20" left="20"/>
+                    </padding>
+                    <columnConstraints>
+                        <ColumnConstraints minWidth="170"/>
+                        <ColumnConstraints minWidth="290" hgrow="ALWAYS"/>
+                    </columnConstraints>
+                    <Label fx:id="contexto" GridPane.columnSpan="2" GridPane.rowIndex="0"/>
+                    <Label text="CVE" GridPane.rowIndex="1"/>
+                    <HBox spacing="8" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                        <TextField fx:id="cve" promptText="Ej.: CVE-2024-3094" HBox.hgrow="ALWAYS"/>
+                        <Button styleClass="boton-azul" fx:id="consultar" text="Consultar CVE"
+                                onAction="#consultarCve"/>
+                    </HBox>
+                    <Label text="CWE" GridPane.rowIndex="2"/>
+                    <TextField fx:id="cwe" GridPane.columnIndex="1" GridPane.rowIndex="2" promptText="Ej.: CWE-79"/>
+                    <Label text="Título *" GridPane.rowIndex="3"/>
+                    <TextField fx:id="titulo" GridPane.columnIndex="1" GridPane.rowIndex="3"
+                               promptText="Título de la vulnerabilidad"/>
+                    <Label text="Severidad" GridPane.rowIndex="4"/>
+                    <ComboBox fx:id="severidad" GridPane.columnIndex="1" GridPane.rowIndex="4"/>
+                    <Label text="CVSS 4.0 Score" GridPane.rowIndex="5"/>
+                    <TextField fx:id="score" GridPane.columnIndex="1" GridPane.rowIndex="5"
+                               promptText="Opcional · 0 a 10 · un decimal"/>
+                    <Label text="Estado *" GridPane.rowIndex="6"/>
+                    <ComboBox fx:id="estado" GridPane.columnIndex="1" GridPane.rowIndex="6"/>
+                    <Label text="Fecha de detección *" GridPane.rowIndex="7"/>
+                    <DatePicker fx:id="fecha" GridPane.columnIndex="1" GridPane.rowIndex="7"/>
+                    <Label text="Evaluación NVD" GridPane.rowIndex="8"/>
+                    <ComboBox fx:id="evaluaciones" promptText="Selecciona una evaluación CVSS 4.0" maxWidth="430"
+                              GridPane.columnIndex="1" GridPane.rowIndex="8"/>
+                    <Label fx:id="procedenciaInfo" wrapText="true" maxWidth="600" GridPane.columnSpan="2"
+                           GridPane.rowIndex="9"/>
+                    <TextArea fx:id="vector" editable="false" wrapText="true" prefRowCount="2" maxWidth="600"
+                              GridPane.columnSpan="2" GridPane.rowIndex="10"/>
+                    <Label text="Observaciones:" GridPane.columnSpan="2" GridPane.rowIndex="11"/>
+                    <TextArea fx:id="observaciones" editable="false" wrapText="true" prefRowCount="2" maxWidth="600"
+                              accessibleText="Observaciones" GridPane.columnSpan="2" GridPane.rowIndex="12"/>
+                    <Label fx:id="consultaInfo" wrapText="true" maxWidth="600" styleClass="aviso"
+                           GridPane.columnSpan="2" GridPane.rowIndex="13"/>
+                    <Label text="CVE y CWE son opcionales. Guardar un CVE existente actualiza su ficha para todas las instalaciones que lo registran. El estado, la fecha y las observaciones pertenecen a este software."
+                           wrapText="true" maxWidth="480" GridPane.columnSpan="2" GridPane.rowIndex="14"/>
+                    <Label fx:id="error" styleClass="error-validacion" wrapText="true" maxWidth="480"
+                           GridPane.columnSpan="2" GridPane.rowIndex="15"/>
+                </GridPane>
+            </content>
+        </ScrollPane>
+    </content>
+    <buttonTypes>
+        <ButtonType fx:id="guardar" text="Guardar" buttonData="OK_DONE"/>
+        <ButtonType fx:id="cancelar" text="Cancelar" buttonData="CANCEL_CLOSE"/>
+    </buttonTypes>
+</DialogPane>
