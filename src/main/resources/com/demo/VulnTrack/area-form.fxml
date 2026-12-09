@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<GridPane hgap="12" vgap="10" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1">
+    <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
+    <Label text="Código" GridPane.rowIndex="0"/>
+    <TextField fx:id="id" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+    <Label text="Nombre" GridPane.rowIndex="1"/>
+    <TextField fx:id="nombre" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+    <Label text="Cuenta asociada" GridPane.rowIndex="2"/>
+    <ComboBox fx:id="cuenta" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+    <Label fx:id="error" wrapText="true" GridPane.rowIndex="3" GridPane.columnSpan="2"/>
+</GridPane>

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane stylesheets="@tema.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1">
+    <padding><Insets top="24" right="24" bottom="24" left="24"/></padding>
+    <top>
+        <VBox spacing="10">
+            <fx:include source="session-bar.fxml"/>
+            <HBox spacing="8">
+                <Button fx:id="atras" text="←" styleClass="boton-azul" accessibleText="Retroceder"/>
+                <Button fx:id="adelante" text="→" styleClass="boton-azul" accessibleText="Avanzar"/>
+            </HBox>
+            <Label fx:id="titulo" text="Activos empresariales" wrapText="true" style="-fx-font-size: 26px; -fx-font-weight: bold;"/>
+            <HBox spacing="10">
+                <TextField fx:id="buscar" promptText="Buscar activos…" HBox.hgrow="ALWAYS"/>
+                <ComboBox fx:id="categoria"/>
+                <Button fx:id="actualizar" text="Actualizar" styleClass="boton-azul"/>
+                <Button fx:id="abrir" text="Abrir ficha" styleClass="boton-azul"/>
+                <Button fx:id="crear" text="+ Nuevo activo" styleClass="boton-verde"/>
+            </HBox>
+            <Label fx:id="aviso" styleClass="aviso" wrapText="true"/>
+            <padding><Insets bottom="16"/></padding>
+        </VBox>
+    </top>
+    <center>
+        <TableView fx:id="tabla">
+            <columns>
+                <TableColumn fx:id="colNombre" text="Nombre"/>
+                <TableColumn fx:id="colCategoria" text="Categoría"/>
+                <TableColumn fx:id="colArea" text="Área"/>
+                <TableColumn fx:id="colResponsable" text="Responsable"/>
+                <TableColumn fx:id="colEstado" text="Estado"/>
+                <TableColumn fx:id="colCriticidad" text="Criticidad"/>
+            </columns>
+            <placeholder><Label text="No hay activos que mostrar."/></placeholder>
+        </TableView>
+    </center>
+</BorderPane>

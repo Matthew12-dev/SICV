@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane stylesheets="@tema.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1">
+    <padding><Insets top="24" right="24" bottom="24" left="24"/></padding>
+    <top>
+        <VBox spacing="10">
+            <fx:include source="session-bar.fxml"/>
+            <HBox spacing="8">
+                <Button fx:id="atras" text="←" styleClass="boton-azul" accessibleText="Retroceder"/>
+                <Button fx:id="adelante" text="→" styleClass="boton-azul" accessibleText="Avanzar"/>
+            </HBox>
+            <Label text="Auditoría" wrapText="true" style="-fx-font-size: 26px; -fx-font-weight: bold;"/>
+            <HBox spacing="8">
+                <Button fx:id="actualizar" text="Actualizar" styleClass="boton-azul"/>
+                <Button fx:id="detalle" text="Ver detalle" styleClass="boton-azul"/>
+                <Button fx:id="nueva" text="Registrar auditoría" styleClass="boton-verde"/>
+            </HBox>
+            <Label fx:id="aviso"/>
+            <padding><Insets bottom="16"/></padding>
+        </VBox>
+    </top>
+    <center>
+        <TableView fx:id="tabla">
+            <columns>
+                <TableColumn fx:id="colFecha" text="Fecha UTC"/>
+                <TableColumn fx:id="colAccion" text="Acción"/>
+                <TableColumn fx:id="colEntidad" text="Entidad"/>
+                <TableColumn fx:id="colAutor" text="Autor"/>
+                <TableColumn fx:id="colEspecialistas" text="Especialistas"/>
+            </columns>
+            <placeholder><Label text="No hay auditorías visibles."/></placeholder>
+        </TableView>
+    </center>
+</BorderPane>

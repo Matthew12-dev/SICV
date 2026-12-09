@@ -1,5 +1,6 @@
 target/
 db.local.properties
+db.roles.local.properties
 sql/tcp-backup.reg
 sql/tcp-anterior.json
 sql/configuracion-resultado.txt

@@ -18,11 +18,10 @@ BEGIN
  SET NOCOUNT ON;SET XACT_ABORT ON;
  BEGIN TRANSACTION;
  BEGIN TRY
-  DECLARE @cuentaSesion BIGINT = TRY_CONVERT(BIGINT, SESSION_CONTEXT(N'CuentaId'));
-  IF @CuentaId IS NULL OR @cuentaSesion IS NULL OR @CuentaId <> @cuentaSesion THROW 51013,'La sesión no corresponde al técnico.',1;
+  IF @CuentaId<>TRY_CONVERT(BIGINT,SESSION_CONTEXT(N'CuentaId')) THROW 51013,'La sesión no corresponde al técnico.',1;
   DECLARE @estado VARCHAR(30),@hallazgo BIGINT,@tecnico BIGINT,@area NVARCHAR(50),@nuevo VARCHAR(30);
   SELECT @estado=t.Estado,@hallazgo=t.HallazgoId,@tecnico=t.TecnicoId,@area=a.AreaId FROM dbo.Ticket t WITH(UPDLOCK,HOLDLOCK) JOIN dbo.Hallazgo h ON h.Id=t.HallazgoId JOIN dbo.Software s ON s.SwId=h.SwId JOIN dbo.Inventario a ON a.Id=s.ActivoId WHERE t.Id=@TicketId;
-  IF @estado IS NULL OR @tecnico<>@CuentaId OR NOT EXISTS(SELECT 1 FROM dbo.Cuenta c WHERE c.Id=@CuentaId AND c.Activa=1 AND c.CambiarClave=0 AND c.Rol='TECNICO') THROW 51010,'No tienes permisos para validar este ticket.',1;
+  IF @estado IS NULL OR @tecnico<>@CuentaId OR NOT EXISTS(SELECT 1 FROM dbo.Cuenta c WHERE c.Id=@CuentaId AND c.Activa=1 AND c.Rol='TECNICO') THROW 51010,'No tienes permisos para validar este ticket.',1;
   IF NULLIF(LTRIM(RTRIM(@Comentario)),'') IS NULL THROW 51011,'Debes registrar el resultado de la validación.',1;
   IF @Accion='VALIDAR' AND @estado='PENDIENTE_VALIDACION' AND EXISTS(SELECT 1 FROM dbo.InformeMitigacion WHERE TicketId=@TicketId)
   BEGIN
@@ -53,7 +52,7 @@ IF EXISTS(SELECT 1 FROM sys.security_policies WHERE name='PoliticaInventario')
  DROP SECURITY POLICY dbo.PoliticaInventario;
 GO
 CREATE OR ALTER FUNCTION dbo.fnVisibleActivo(@Id BIGINT,@AreaId NVARCHAR(50)) RETURNS TABLE WITH SCHEMABINDING AS RETURN
- SELECT 1 AS Permitido WHERE EXISTS(SELECT 1 FROM dbo.Cuenta c WHERE c.Id=TRY_CONVERT(BIGINT,SESSION_CONTEXT(N'CuentaId')) AND c.Activa=1 AND c.CambiarClave=0 AND
+ SELECT 1 AS Permitido WHERE EXISTS(SELECT 1 FROM dbo.Cuenta c WHERE c.Id=CONVERT(BIGINT,SESSION_CONTEXT(N'CuentaId')) AND c.Activa=1 AND
   (c.Rol IN('USUARIO','TECNICO') OR
   (c.Rol='ESPECIALISTA' AND EXISTS(SELECT 1 FROM dbo.Ticket t JOIN dbo.Hallazgo h ON h.Id=t.HallazgoId JOIN dbo.Software s ON s.SwId=h.SwId WHERE t.EspecialistaId=c.Id AND s.ActivoId=@Id))));
 GO

@@ -1,13 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <?import javafx.scene.control.*?><?import javafx.scene.layout.*?><?import javafx.geometry.Insets?>
-<StackPane styleClass="modo-oscuro" stylesheets="@tema.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.demo.VulnTrack.LoginController">
-<VBox fx:id="formulario" maxWidth="420" spacing="18" alignment="CENTER_LEFT">
-<padding><Insets top="30" right="30" bottom="30" left="30"/></padding>
-<Label text="VulnTrack" style="-fx-font-size: 32px; -fx-font-weight: bold;"/><Label text="Iniciar sesión" style="-fx-font-size: 22px;"/>
-<Label text="Usuario o correo"/><TextField fx:id="usuario" promptText="Tu cuenta" onAction="#entrar"/>
-<Label text="Contraseña"/><PasswordField fx:id="clave" onAction="#entrar"/>
-<Button styleClass="boton-verde" text="Entrar" onAction="#entrar" defaultButton="true" maxWidth="Infinity"/>
-<Label fx:id="error" wrapText="true" styleClass="error-validacion"/>
-<Label text="¿Olvidaste tu contraseña?" wrapText="true"/>
-<Label text="Versión 1.0" wrapText="true"/>
-</VBox></StackPane>
+<StackPane styleClass="modo-oscuro" stylesheets="@tema.css" xmlns="http://javafx.com/javafx/21"
+           xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.demo.VulnTrack.LoginController">
+    <VBox fx:id="formulario" maxWidth="420" spacing="18" alignment="CENTER_LEFT">
+        <padding>
+            <Insets top="30" right="30" bottom="30" left="30"/>
+        </padding>
+        <Label text="VulnTrack" style="-fx-font-size: 32px; -fx-font-weight: bold;"/>
+        <Label text="Iniciar sesión" style="-fx-font-size: 22px;"/>
+        <Label text="Usuario o correo"/>
+        <TextField fx:id="usuario" promptText="Tu cuenta" onAction="#entrar"/>
+        <Label text="Contraseña"/>
+        <PasswordField fx:id="clave" onAction="#entrar"/>
+        <Button styleClass="boton-verde" text="Entrar" onAction="#entrar" defaultButton="true" maxWidth="Infinity"/>
+        <Label fx:id="error" wrapText="true" styleClass="error-validacion"/>
+        <Label text="¿Olvidaste tu contraseña?" wrapText="true"/>
+        <Label text="Versión 1.0" wrapText="true"/>
+    </VBox>
+</StackPane>

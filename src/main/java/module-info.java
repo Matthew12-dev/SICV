@@ -6,9 +6,6 @@ module com.demo.VulnTrack {
     requires javafx.controls;
     requires javafx.fxml;
 
-    requires org.controlsfx.controls;
-    requires com.dlsc.formsfx;
-
     opens com.demo.VulnTrack to javafx.fxml;
     exports com.demo.VulnTrack;
     exports com.demo.VulnTrack.config;

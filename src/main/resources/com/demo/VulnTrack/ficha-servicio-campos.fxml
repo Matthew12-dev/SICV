@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<GridPane hgap="12" vgap="10" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1">
+    <Label text="Modalidad" GridPane.rowIndex="0"/>
+    <Label fx:id="modalidad" wrapText="true" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+    <Label text="Proveedor" GridPane.rowIndex="1"/>
+    <Label fx:id="proveedor" wrapText="true" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+    <Label text="Referencia" GridPane.rowIndex="2"/>
+    <Label fx:id="referencia" wrapText="true" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+</GridPane>

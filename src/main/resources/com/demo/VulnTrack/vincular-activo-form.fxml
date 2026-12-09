@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<GridPane hgap="12" vgap="10" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1">
+    <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
+    <Label text="Activo relacionado" GridPane.rowIndex="0"/>
+    <ComboBox fx:id="activo" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+    <Label text="Relación desde esta ficha" GridPane.rowIndex="1"/>
+    <ComboBox fx:id="tipo" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+</GridPane>

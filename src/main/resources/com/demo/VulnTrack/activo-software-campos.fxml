@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<GridPane hgap="12" vgap="10" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1">
+    <Label text="Tipo de software" GridPane.rowIndex="0"/>
+    <ComboBox fx:id="tipo" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+    <Label text="Fabricante" GridPane.rowIndex="1"/>
+    <TextField fx:id="fabricante" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+    <Label fx:id="nota" text="El nombre y el tipo se aplican a las instalaciones vinculadas." wrapText="true" GridPane.rowIndex="2" GridPane.columnSpan="2"/>
+</GridPane>

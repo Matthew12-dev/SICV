@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<GridPane hgap="12" vgap="10" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1">
+    <Label text="ID de inventario" GridPane.rowIndex="0"/>
+    <Label fx:id="idInventario" wrapText="true" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+    <Label text="Tipo" GridPane.rowIndex="1"/>
+    <Label fx:id="tipo" wrapText="true" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+    <Label text="Dirección IPv4" GridPane.rowIndex="2"/>
+    <Label fx:id="ipv4" wrapText="true" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+    <Label text="Dirección MAC" GridPane.rowIndex="3"/>
+    <Label fx:id="mac" wrapText="true" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+    <Label text="Serial" GridPane.rowIndex="4"/>
+    <Label fx:id="serial" wrapText="true" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+    <Label text="ID de área" GridPane.rowIndex="5"/>
+    <Label fx:id="idArea" wrapText="true" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+</GridPane>

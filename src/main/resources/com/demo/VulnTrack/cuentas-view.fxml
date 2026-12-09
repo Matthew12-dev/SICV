@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane stylesheets="@tema.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1">
+    <padding><Insets top="24" right="24" bottom="24" left="24"/></padding>
+    <top>
+        <VBox spacing="12">
+            <fx:include source="session-bar.fxml"/>
+            <HBox spacing="8">
+                <Button fx:id="atras" text="←" styleClass="boton-azul" accessibleText="Retroceder"/>
+                <Button fx:id="adelante" text="→" styleClass="boton-azul" accessibleText="Avanzar"/>
+            </HBox>
+            <Label text="Gestión de cuentas"/>
+            <HBox spacing="12">
+                <Button fx:id="nuevo" text="Nueva cuenta" styleClass="boton-verde"/>
+                <Button fx:id="editar" text="Editar / restablecer contraseña" styleClass="boton-azul"/>
+                <Button fx:id="actualizar" text="Actualizar" styleClass="boton-azul"/>
+            </HBox>
+            <Label fx:id="aviso"/>
+            <Region/>
+        </VBox>
+    </top>
+    <center>
+        <TableView fx:id="tabla">
+            <columns>
+                <TableColumn fx:id="colUsuario" text="Usuario"/>
+                <TableColumn fx:id="colNombre" text="Nombre"/>
+                <TableColumn fx:id="colRol" text="Rol"/>
+                <TableColumn fx:id="colActiva" text="Activa"/>
+                <TableColumn fx:id="colGestion" text="Gestiona cuentas"/>
+            </columns>
+        </TableView>
+    </center>
+</BorderPane>

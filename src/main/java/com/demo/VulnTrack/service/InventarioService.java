@@ -1,9 +1,9 @@
 package com.demo.VulnTrack.service;
+
 import com.demo.VulnTrack.Activo;
 import com.demo.VulnTrack.TipoActivo;
 import com.demo.VulnTrack.repository.IActivoRepository;
 
-import com.demo.VulnTrack.config.DatabaseConfig;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -24,18 +24,19 @@ public final class InventarioService implements IInventarioService {
         return registrar(hostname, ip, tipo, responsable, "", "", "", "");
     }
 
-    public Activo registrar(String hostname, String ip, TipoActivo tipo, String responsable,
-                            String mac, String serial, String area, String areaId) {
+    public Activo registrar(String hostname, String ip, TipoActivo tipo, String responsable, String mac, String serial, String area, String areaId) {
         return repository.guardar(validar(0, hostname, ip, tipo, responsable, mac, serial, area, areaId));
     }
 
-    public Activo editar(long id, String hostname, String ip, TipoActivo tipo, String responsable,
-                         String mac, String serial, String area, String areaId) {
+    public Activo editar(long id, String hostname, String ip, TipoActivo tipo, String responsable, String mac, String serial, String area, String areaId) {
         validarId(id);
         return repository.editar(validar(id, hostname, ip, tipo, responsable, mac, serial, area, areaId));
     }
 
-    public void eliminar(long id) { validarId(id); repository.eliminar(id); }
+    public void eliminar(long id) {
+        validarId(id);
+        repository.eliminar(id);
+    }
 
     private void validarId(long id) {
         if (id <= 0) throw new IllegalArgumentException("Selecciona un activo válido.");
@@ -43,30 +44,29 @@ public final class InventarioService implements IInventarioService {
 
     private String texto(String valor, int limite, String campo) {
         String limpio = valor == null ? "" : valor.strip();
-        if (limpio.length() > limite) throw new IllegalArgumentException(campo + " admite hasta " + limite + " caracteres.");
+        if (limpio.length() > limite)
+            throw new IllegalArgumentException(campo + " admite hasta " + limite + " caracteres.");
         return limpio;
     }
 
-    private Activo validar(long id, String hostname, String ip, TipoActivo tipo, String responsable,
-                           String mac, String serial, String area, String areaId) {
+    private Activo validar(long id, String hostname, String ip, TipoActivo tipo, String responsable, String mac, String serial, String area, String areaId) {
         List<String> faltantes = new ArrayList<>();
         if (hostname == null || hostname.isBlank()) faltantes.add("Hostname");
-        if (ip == null || ip.isBlank()) faltantes.add("Dirección IP");
+        String direccion = ip == null ? "" : ip.strip();
+        if (direccion.isEmpty() && (mac == null || mac.isBlank())) faltantes.add("Dirección IPv4 o Dirección MAC");
         if (tipo == null) faltantes.add("Tipo de activo");
         if (responsable == null || responsable.isBlank()) faltantes.add("Responsable");
         if (!faltantes.isEmpty()) {
             throw new IllegalArgumentException("Complete los campos: " + String.join(", ", faltantes) + ".");
         }
-        String direccion = ip.strip();
         if (hostname.strip().length() > 255 || responsable.strip().length() > 200) {
             throw new IllegalArgumentException("Hostname admite hasta 255 caracteres y Responsable hasta 200.");
         }
-        validarIp(direccion);
+        if (!direccion.isEmpty()) validarIp(direccion);
         String direccionMac = texto(mac, 17, "Dirección MAC").toUpperCase(java.util.Locale.ROOT).replace('-', ':');
         if (!direccionMac.isEmpty() && !direccionMac.matches("[0-9A-F]{2}(:[0-9A-F]{2}){5}"))
             throw new IllegalArgumentException("MAC inválida. Ejemplo: AA:BB:CC:DD:EE:FF.");
-        return new Activo(id, hostname.strip(), direccion, tipo, responsable.strip(), direccionMac,
-                texto(serial, 100, "Serial"), texto(area, 150, "Área"), texto(areaId, 50, "Área ID"));
+        return new Activo(id, hostname.strip(), direccion, tipo, responsable.strip(), direccionMac, texto(serial, 100, "Serial"), texto(area, 150, "Área"), texto(areaId, 50, "Área ID"));
     }
 
     private void validarIp(String ip) {

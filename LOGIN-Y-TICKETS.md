@@ -5,11 +5,11 @@ Se acepta usuario o correo. El rol se carga desde la cuenta; no se elige en el l
 
 ## Cuentas de prueba
 
-| Usuario | Correo | Contraseña de prueba | Rol | Gestiona cuentas |
-|---|---|---|---|---|
-| usuario | usuario@vulntrack.test | Usuario.Prueba2026! | Usuario | No |
-| tecnico | tecnico@vulntrack.test | Tecnico.Prueba2026! | Técnico | Sí |
-| especialista | especialista@vulntrack.test | Especialista.Prueba2026! | Especialista | No |
+| Usuario      | Correo                      | Contraseña de prueba     | Rol          | Gestiona cuentas |
+|--------------|-----------------------------|--------------------------|--------------|------------------|
+| fernando.racchumi.v      | usuario@vulntrack.test      | Usuario.Prueba2026!      | Usuario      | No               |
+| jostin.apaza.v      | tecnico@vulntrack.test      | Tecnico.Prueba2026!      | Técnico      | Sí               |
+| matias.adauto.b | especialista@vulntrack.test | Especialista.Prueba2026! | Especialista | No               |
 
 Los hashes iniciales están en `CredencialesPrueba.java` y en la migración SQL.
 Se usa PBKDF2-HMAC-SHA256 con 600000 iteraciones y una sal por cuenta.
@@ -56,10 +56,11 @@ históricas de CuentaArea sin utilizarlas para autorizar operaciones.
    atómicamente a CERRADO y MITIGADO. DEVOLVER exige motivo y vuelve a EN ATENCIÓN.
 7. REABRIR vuelve a EN ATENCIÓN y NO MITIGADO, manteniendo informes e historial.
 
-El CVSS publicado no cambia al mitigar. Estado/fecha pertenecen al hallazgo del
-software concreto; los datos de un CVE se comparten. El Técnico propone cambios
-en Proponer corrección. El Especialista puede revisarlos, aplicar con Editar y
-registrar la resolución. Los registros con tickets/historial no se borran:
+El CVSS publicado no cambia al mitigar. El estado y la fecha pertenecen al
+hallazgo del software concreto. Al guardar un CVE existente se actualiza su ficha
+compartida. El Técnico también puede enviar una propuesta con **Proponer corrección**.
+El Especialista puede revisarla, aplicar el cambio con **Editar** y registrar
+la resolución. Los registros con tickets/historial no se borran:
 las relaciones SQL conservan su trazabilidad. Las cuentas se desactivan.
 
 ## Navegación

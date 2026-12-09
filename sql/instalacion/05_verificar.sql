@@ -15,6 +15,7 @@ IF (SELECT COUNT(*) FROM sys.tables WHERE schema_id=SCHEMA_ID('dbo') AND name IN
  ('Inventario','Software','Vulnerabilidad','Hallazgo','Cuenta','CuentaArea','Auditoria','Ticket','InformeMitigacion','EvidenciaTicket','HistorialTicket','Correccion'))<>12
  THROW 51101, 'Faltan tablas de la aplicación.', 1;
 IF COL_LENGTH('dbo.Vulnerabilidad','CvssConsultaUtc') IS NULL OR COL_LENGTH('dbo.Software','Categoria') IS NULL
+ OR COL_LENGTH('dbo.Hallazgo','Observaciones') IS NULL
  THROW 51102, 'El esquema no corresponde a la versión actual.', 1;
 IF OBJECT_ID('dbo.RevisarMitigacion','P') IS NULL OR OBJECT_ID('dbo.TR_Hallazgo_EstadoInicial','TR') IS NULL
  THROW 51103, 'Faltan reglas de mitigación.', 1;

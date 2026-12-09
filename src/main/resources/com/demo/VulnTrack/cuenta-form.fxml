@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<GridPane hgap="12" vgap="10" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1">
+    <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
+    <Label text="Usuario" GridPane.rowIndex="0"/>
+    <TextField fx:id="usuario" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+    <Label text="Nombre" GridPane.rowIndex="1"/>
+    <TextField fx:id="nombre" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+    <Label text="Correo" GridPane.rowIndex="2"/>
+    <TextField fx:id="correo" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+    <Label text="Rol" GridPane.rowIndex="3"/>
+    <ComboBox fx:id="rol" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+    <Label text="Especialidad" GridPane.rowIndex="4"/>
+    <TextField fx:id="especialidad" GridPane.columnIndex="1" GridPane.rowIndex="4"/>
+    <CheckBox fx:id="activa" text="Activa" selected="true" GridPane.rowIndex="7"/>
+    <CheckBox fx:id="gestion" text="Permiso separado: gestionar cuentas" GridPane.rowIndex="7" GridPane.columnIndex="1"/>
+    <Label text="Contraseña temporal / restablecimiento" GridPane.rowIndex="8"/>
+    <PasswordField fx:id="nueva" promptText="Contraseña temporal (12–128 caracteres)" GridPane.columnIndex="1" GridPane.rowIndex="8"/>
+    <Label text="Tu contraseña (reautenticación)" GridPane.rowIndex="9"/>
+    <PasswordField fx:id="admin" GridPane.columnIndex="1" GridPane.rowIndex="9"/>
+    <Label fx:id="error" wrapText="true" maxWidth="500" GridPane.rowIndex="10" GridPane.columnSpan="2"/>
+</GridPane>

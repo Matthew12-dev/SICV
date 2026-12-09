@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane stylesheets="@tema.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1">
+    <padding><Insets top="24" right="24" bottom="24" left="24"/></padding>
+    <top>
+        <VBox spacing="10">
+            <fx:include source="session-bar.fxml"/>
+            <HBox spacing="8">
+                <Button fx:id="atras" text="←" styleClass="boton-azul" accessibleText="Retroceder"/>
+                <Button fx:id="adelante" text="→" styleClass="boton-azul" accessibleText="Avanzar"/>
+            </HBox>
+            <Label text="Ficha de activo" wrapText="true" style="-fx-font-size: 26px; -fx-font-weight: bold;"/>
+            <Label fx:id="nombre" wrapText="true" style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+            <HBox spacing="12">
+                <Button fx:id="actualizar" text="Actualizar" styleClass="boton-azul"/>
+                <Label fx:id="aviso" styleClass="aviso" wrapText="true"/>
+            </HBox>
+            <padding><Insets bottom="16"/></padding>
+        </VBox>
+    </top>
+    <center>
+        <TabPane fx:id="pestanas" tabClosingPolicy="UNAVAILABLE">
+            <tabs>
+                <Tab fx:id="ficha" text="Ficha">
+                    <content>
+                        <ScrollPane fitToWidth="true">
+                            <content>
+                                <VBox spacing="10">
+                                    <padding><Insets top="12" right="12" bottom="12" left="12"/></padding>
+                                    <GridPane hgap="12" vgap="10">
+                                        <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
+                                        <Label text="ID de catálogo" GridPane.rowIndex="0"/>
+                                        <Label fx:id="idFicha" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+                                        <Label text="Área" GridPane.rowIndex="1"/>
+                                        <Label fx:id="areaFicha" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+                                        <Label text="Responsable" GridPane.rowIndex="2"/>
+                                        <Label fx:id="responsableFicha" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+                                        <Label text="Estado" GridPane.rowIndex="3"/>
+                                        <Label fx:id="estadoFicha" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+                                        <Label text="Criticidad" GridPane.rowIndex="4"/>
+                                        <Label fx:id="criticidadFicha" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="4"/>
+                                        <VBox fx:id="camposFicha" GridPane.columnSpan="2" GridPane.rowIndex="5"/>
+                                    </GridPane>
+                                    <HBox spacing="10">
+                                        <Button fx:id="editarFicha" text="Editar ficha" styleClass="boton-azul"/>
+                                        <Button fx:id="verSoftware" text="Ver software" styleClass="boton-azul"/>
+                                        <Button fx:id="editarEquipo" text="Editar equipo" styleClass="boton-azul"/>
+                                    </HBox>
+                                </VBox>
+                            </content>
+                        </ScrollPane>
+                    </content>
+                </Tab>
+                <Tab fx:id="relaciones" text="Relaciones">
+                    <content>
+                        <VBox spacing="10">
+                            <padding><Insets top="12"/></padding>
+                            <FlowPane hgap="8" vgap="8">
+                                <Button fx:id="abrirRelacion" text="Abrir ficha" styleClass="boton-azul"/>
+                                <Button fx:id="vincularActivo" text="Vincular activo" styleClass="boton-verde"/>
+                                <Button fx:id="desvincularActivo" text="Desvincular activo" styleClass="boton-azul"/>
+                            </FlowPane>
+                            <TableView VBox.vgrow="ALWAYS" fx:id="tablaRelaciones">
+                                <columns>
+                                    <TableColumn fx:id="colRelacion" text="Relación"/>
+                                    <TableColumn fx:id="colRelacionado" text="Activo relacionado"/>
+                                    <TableColumn fx:id="colCategoria" text="Categoría"/>
+                                    <TableColumn fx:id="colArea" text="Área"/>
+                                </columns>
+                                <placeholder><Label text="No hay relaciones visibles."/></placeholder>
+                            </TableView>
+                        </VBox>
+                    </content>
+                </Tab>
+                <Tab fx:id="instalaciones" text="Instalaciones">
+                    <content>
+                        <VBox spacing="10">
+                            <padding><Insets top="12"/></padding>
+                            <FlowPane hgap="8" vgap="8">
+                                <Button fx:id="verVulnerabilidades" text="Ver vulnerabilidades" styleClass="boton-azul"/>
+                                <Button fx:id="verEquipo" text="Ver equipo" styleClass="boton-azul"/>
+                                <Button fx:id="verProducto" text="Ver producto" styleClass="boton-azul"/>
+                                <Button fx:id="elegirProducto" text="Elegir producto" styleClass="boton-azul"/>
+                                <Button fx:id="quitarProducto" text="Quitar producto" styleClass="boton-azul"/>
+                                <Button fx:id="vincularInstalacion" text="Vincular instalación" styleClass="boton-verde"/>
+                                <Button fx:id="desvincularInstalacion" text="Desvincular instalación" styleClass="boton-azul"/>
+                            </FlowPane>
+                            <TableView VBox.vgrow="ALWAYS" fx:id="tablaInstalaciones">
+                                <columns>
+                                    <TableColumn fx:id="colSwId" text="SW-ID"/>
+                                    <TableColumn fx:id="colSoftware" text="Software"/>
+                                    <TableColumn fx:id="colVersion" text="Versión"/>
+                                    <TableColumn fx:id="colEquipo" text="Equipo"/>
+                                    <TableColumn fx:id="colEstado" text="Estado"/>
+                                </columns>
+                                <placeholder><Label text="No hay instalaciones visibles para esta ficha."/></placeholder>
+                            </TableView>
+                        </VBox>
+                    </content>
+                </Tab>
+                <Tab fx:id="incidencias" text="Hallazgos y tickets">
+                    <content>
+                        <VBox spacing="10">
+                            <padding><Insets top="12"/></padding>
+                            <FlowPane hgap="8" vgap="8">
+                                <Button fx:id="verHallazgo" text="Ver hallazgo" styleClass="boton-azul"/>
+                                <Button fx:id="verTicket" text="Ver ticket" styleClass="boton-azul"/>
+                            </FlowPane>
+                            <TableView VBox.vgrow="ALWAYS" fx:id="tablaIncidencias">
+                                <columns>
+                                    <TableColumn fx:id="colActivoIncidencia" text="Equipo"/>
+                                    <TableColumn fx:id="colSoftwareIncidencia" text="Software"/>
+                                    <TableColumn fx:id="colHallazgoId" text="V-ID"/>
+                                    <TableColumn fx:id="colCve" text="CVE"/>
+                                    <TableColumn fx:id="colTitulo" text="Hallazgo"/>
+                                    <TableColumn fx:id="colMitigacion" text="Mitigación"/>
+                                    <TableColumn fx:id="colTicketId" text="Ticket"/>
+                                    <TableColumn fx:id="colEstadoTicket" text="Estado del ticket"/>
+                                </columns>
+                                <placeholder><Label text="No hay hallazgos visibles en estas instalaciones."/></placeholder>
+                            </TableView>
+                        </VBox>
+                    </content>
+                </Tab>
+            </tabs>
+        </TabPane>
+    </center>
+</BorderPane>

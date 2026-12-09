@@ -2,24 +2,59 @@
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
-<BorderPane fx:id="raiz" stylesheets="@tema.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.demo.VulnTrack.VulnerabilidadesController">
-<padding><Insets top="24" right="24" bottom="24" left="24"/></padding>
-<top><VBox spacing="10"><padding><Insets bottom="20"/></padding>
-<fx:include source="session-bar.fxml"/>
-<HBox spacing="8"><Button styleClass="boton-azul" fx:id="atras" text="←" disable="true" accessibleText="Retroceder"/><Button styleClass="boton-azul" fx:id="adelante" text="→" disable="true" accessibleText="Avanzar"/></HBox>
-<Label text="VulnTrack · Vulnerabilidades" style="-fx-font-size: 26px; -fx-font-weight: bold;"/>
-<Label fx:id="contexto" wrapText="true"/>
-<HBox spacing="12"><TextField fx:id="buscar" promptText="Buscar vulnerabilidades…" HBox.hgrow="ALWAYS"/><Button styleClass="boton-azul" fx:id="actualizar" text="Actualizar" onAction="#actualizar"/></HBox>
-<HBox spacing="12"><Button styleClass="boton-verde" fx:id="agregar" text="+ Agregar vulnerabilidad" onAction="#agregar"/><Button styleClass="boton-azul" fx:id="editar" text="Editar" onAction="#editar"/><Button styleClass="boton-rojo" fx:id="eliminar" text="Eliminar" onAction="#eliminar"/></HBox>
-<FlowPane hgap="8" vgap="8"><Button styleClass="boton-verde" fx:id="solicitarTicket" text="Solicitar ticket de mitigación" onAction="#solicitarTicket"/><Button styleClass="boton-verde" fx:id="proponerCorreccion" text="Proponer corrección" onAction="#proponerCorreccion"/><Button styleClass="boton-azul" fx:id="revisarPropuestas" text="Revisar propuestas" onAction="#revisarPropuestas"/></FlowPane>
-<Label text="Escape: volver al inventario"/><Label fx:id="aviso" styleClass="aviso" wrapText="true"/>
-</VBox></top><center><TableView fx:id="tabla"><columns>
-<TableColumn fx:id="columnaId" text="V-ID" prefWidth="70"/>
-<TableColumn fx:id="columnaCve" text="CVE" prefWidth="150"/>
-<TableColumn fx:id="columnaCwe" text="CWE" prefWidth="100"/>
-<TableColumn fx:id="columnaTitulo" text="Título" prefWidth="260"/>
-<TableColumn fx:id="columnaSeveridad" text="Severidad" prefWidth="120"/>
-<TableColumn fx:id="columnaScore" text="CVSS 4.0 Score" prefWidth="130"/>
-<TableColumn fx:id="columnaEstado" text="Estado" prefWidth="150"/>
-<TableColumn fx:id="columnaFecha" text="Fecha de detección" prefWidth="160"/>
-</columns><placeholder><Label text="No hay vulnerabilidades que mostrar."/></placeholder></TableView></center></BorderPane>
+<BorderPane fx:id="raiz" stylesheets="@tema.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.demo.VulnTrack.VulnerabilidadesController">
+    <padding>
+        <Insets top="24" right="24" bottom="24" left="24"/>
+    </padding>
+    <top>
+        <VBox spacing="10">
+            <padding>
+                <Insets bottom="20"/>
+            </padding>
+            <fx:include source="session-bar.fxml"/>
+            <HBox spacing="8">
+                <Button styleClass="boton-azul" fx:id="atras" text="←" disable="true" accessibleText="Retroceder"/>
+                <Button styleClass="boton-azul" fx:id="adelante" text="→" disable="true" accessibleText="Avanzar"/>
+            </HBox>
+            <Label text="VulnTrack · Vulnerabilidades" style="-fx-font-size: 26px; -fx-font-weight: bold;"/>
+            <Label fx:id="contexto" wrapText="true"/>
+            <HBox spacing="12">
+                <TextField fx:id="buscar" promptText="Buscar vulnerabilidades…" HBox.hgrow="ALWAYS"/>
+                <Button styleClass="boton-azul" fx:id="actualizar" text="Actualizar" onAction="#actualizar"/>
+            </HBox>
+            <HBox spacing="12">
+                <Button styleClass="boton-verde" fx:id="agregar" text="+ Agregar vulnerabilidad" onAction="#agregar"/>
+                <Button styleClass="boton-azul" fx:id="editar" text="Editar" onAction="#editar"/>
+                <Button styleClass="boton-rojo" fx:id="eliminar" text="Eliminar" onAction="#eliminar"/>
+            </HBox>
+            <FlowPane hgap="8" vgap="8">
+                <Button styleClass="boton-verde" fx:id="solicitarTicket" text="Solicitar ticket de mitigación"
+                        onAction="#solicitarTicket"/>
+                <Button styleClass="boton-verde" fx:id="proponerCorreccion" text="Proponer corrección"
+                        onAction="#proponerCorreccion"/>
+                <Button styleClass="boton-azul" fx:id="revisarPropuestas" text="Revisar propuestas"
+                        onAction="#revisarPropuestas"/>
+            </FlowPane>
+            <Label text="Escape: volver al inventario"/>
+            <Label fx:id="aviso" styleClass="aviso" wrapText="true"/>
+        </VBox>
+    </top>
+    <center>
+        <TableView fx:id="tabla">
+            <columns>
+                <TableColumn fx:id="columnaId" text="V-ID" prefWidth="70"/>
+                <TableColumn fx:id="columnaCve" text="CVE" prefWidth="150"/>
+                <TableColumn fx:id="columnaCwe" text="CWE" prefWidth="100"/>
+                <TableColumn fx:id="columnaTitulo" text="Título" prefWidth="260"/>
+                <TableColumn fx:id="columnaSeveridad" text="Severidad" prefWidth="120"/>
+                <TableColumn fx:id="columnaScore" text="CVSS 4.0 Score" prefWidth="130"/>
+                <TableColumn fx:id="columnaEstado" text="Estado" prefWidth="150"/>
+                <TableColumn fx:id="columnaFecha" text="Fecha de detección" prefWidth="160"/>
+            </columns>
+            <placeholder>
+                <Label text="No hay vulnerabilidades que mostrar."/>
+            </placeholder>
+        </TableView>
+    </center>
+</BorderPane>

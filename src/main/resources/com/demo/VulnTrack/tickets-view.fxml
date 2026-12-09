@@ -1,12 +1,57 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <?import javafx.geometry.Insets?><?import javafx.scene.control.*?><?import javafx.scene.layout.*?>
-<BorderPane fx:id="raiz" styleClass="modo-oscuro" stylesheets="@tema.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.demo.VulnTrack.TicketsController">
-<padding><Insets top="24" right="24" bottom="24" left="24"/></padding>
-<top><VBox spacing="12"><fx:include source="session-bar.fxml"/>
-<HBox spacing="8"><Button styleClass="boton-azul" fx:id="atras" text="←" disable="true"/><Button styleClass="boton-azul" fx:id="adelante" text="→" disable="true"/></HBox>
-<Label text="Tickets de mitigación" style="-fx-font-size: 26px; -fx-font-weight: bold;"/>
-<Label text="Aceptar → atender → presentar evidencia → validar → cerrar"/>
-<HBox spacing="12"><TextField fx:id="buscar" promptText="Buscar tickets…" HBox.hgrow="ALWAYS"/><Button styleClass="boton-azul" text="Actualizar" onAction="#actualizar"/></HBox>
-<FlowPane fx:id="acciones" hgap="8" vgap="8"/><Label fx:id="aviso" wrapText="true"/>
-<Label text="Escape: volver al inicio"/><Region prefHeight="8"/>
-</VBox></top><center><TableView fx:id="tabla"/></center></BorderPane>
+<BorderPane fx:id="raiz" styleClass="modo-oscuro" stylesheets="@tema.css" xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.demo.VulnTrack.TicketsController">
+    <padding>
+        <Insets top="24" right="24" bottom="24" left="24"/>
+    </padding>
+    <top>
+        <VBox spacing="12">
+            <fx:include source="session-bar.fxml"/>
+            <HBox spacing="8">
+                <Button styleClass="boton-azul" fx:id="atras" text="←" disable="true"/>
+                <Button styleClass="boton-azul" fx:id="adelante" text="→" disable="true"/>
+            </HBox>
+            <Label text="Tickets de mitigación" style="-fx-font-size: 26px; -fx-font-weight: bold;"/>
+            <Label text="Aceptar → atender → presentar evidencia → validar → cerrar"/>
+            <HBox spacing="12">
+                <TextField fx:id="buscar" promptText="Buscar tickets…" HBox.hgrow="ALWAYS"/>
+                <Button styleClass="boton-azul" text="Actualizar" onAction="#actualizar"/>
+            </HBox>
+            <FlowPane fx:id="acciones" hgap="8" vgap="8">
+                <Button fx:id="aceptar" text="ACEPTAR" styleClass="boton-verde"/>
+                <Button fx:id="rechazar" text="RECHAZAR" styleClass="boton-rojo"/>
+                <Button fx:id="reasignar" text="REASIGNAR" styleClass="boton-azul"/>
+                <Button fx:id="cancelar" text="CANCELAR" styleClass="boton-rojo"/>
+                <Button fx:id="informe" text="INFORME" styleClass="boton-verde"/>
+                <Button fx:id="validar" text="VALIDAR" styleClass="boton-verde"/>
+                <Button fx:id="devolver" text="DEVOLVER" styleClass="boton-rojo"/>
+                <Button fx:id="reabrir" text="REABRIR" styleClass="boton-azul"/>
+                <Button fx:id="detalle" text="DETALLE" styleClass="boton-azul"/>
+                <Button fx:id="adjuntos" text="ADJUNTOS" styleClass="boton-azul"/>
+                <Button fx:id="software" text="SOFTWARE" styleClass="boton-azul"/>
+                <Button fx:id="eliminar" text="Eliminar ticket" styleClass="boton-rojo"/>
+                <Button fx:id="equipo" text="Equipo de atención" styleClass="boton-azul"/>
+            </FlowPane>
+            <Label fx:id="aviso" wrapText="true"/>
+            <Label text="Escape: volver al inicio"/>
+            <Region prefHeight="8"/>
+        </VBox>
+    </top>
+    <center>
+        <TableView fx:id="tabla">
+            <columns>
+                <TableColumn fx:id="colTicket" text="Ticket"/>
+                <TableColumn fx:id="colHallazgo" text="V-ID"/>
+                <TableColumn fx:id="colActivo" text="Activo"/>
+                <TableColumn fx:id="colSoftware" text="Software"/>
+                <TableColumn fx:id="colVulnerabilidad" text="Vulnerabilidad"/>
+                <TableColumn fx:id="colTecnico" text="Técnico"/>
+                <TableColumn fx:id="colEspecialista" text="Especialista"/>
+                <TableColumn fx:id="colEstado" text="Estado"/>
+                <TableColumn fx:id="colPrioridad" text="Prioridad"/>
+                <TableColumn fx:id="colFecha" text="Fecha objetivo"/>
+            </columns>
+        </TableView>
+    </center>
+</BorderPane>

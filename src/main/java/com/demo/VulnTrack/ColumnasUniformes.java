@@ -4,9 +4,12 @@ import javafx.scene.control.ConstrainedColumnResizeBase;
 import javafx.scene.control.TableView;
 import javafx.util.Callback;
 
-/** Reparte el ancho útil de cada tabla entre sus columnas visibles. */
+/**
+ * Reparte el ancho útil de cada tabla entre sus columnas visibles.
+ */
 public final class ColumnasUniformes {
-    private ColumnasUniformes() {}
+    private ColumnasUniformes() {
+    }
 
     public static <S> void configurar(TableView<S> tabla) {
         for (var columna : tabla.getColumns()) {
@@ -18,8 +21,7 @@ public final class ColumnasUniformes {
     }
 
     @SuppressWarnings({"rawtypes", "unchecked"}) // La API de TableView declara el callback sin tipo de fila.
-    private static final class Politica extends ConstrainedColumnResizeBase
-            implements Callback<TableView.ResizeFeatures, Boolean> {
+    private static final class Politica extends ConstrainedColumnResizeBase implements Callback<TableView.ResizeFeatures, Boolean> {
         @Override
         public Boolean call(TableView.ResizeFeatures cambio) {
             return distribuir(cambio);

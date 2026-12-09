@@ -12,7 +12,7 @@ USE [$(DatabaseName)];
 GO
 -- El login de servidor se crea previamente en SSMS con una contraseña elegida por el instalador.
 IF SUSER_ID(N'VulnTrack_inventario') IS NULL
-    THROW 51100, 'Crea primero el login VulnTrack_inventario con autenticación SQL y una contraseña propia.', 1;
+    THROW 51100, 'Crea primero el login SQL VulnTrack_inventario. Consulta README.md, Instalación.', 1;
 IF DATABASE_PRINCIPAL_ID(N'VulnTrack_inventario') IS NULL
     CREATE USER VulnTrack_inventario FOR LOGIN VulnTrack_inventario;
 GO

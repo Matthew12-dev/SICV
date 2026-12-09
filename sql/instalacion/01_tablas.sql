@@ -10,8 +10,8 @@ SET XACT_ABORT ON;
 GO
 USE [$(DatabaseName)];
 GO
--- Esquema de la iteración 6. Conserva las tablas y los datos de la iteración 5
--- y añade las tablas de tickets, informes, evidencias, historial y correcciones.
+-- Esquema base de la aplicación, sin datos de inventario.
+-- Para actualizar versiones antiguas, usar las migraciones originales de sql/.
 BEGIN TRANSACTION;
 IF OBJECT_ID(N'dbo.Inventario', N'U') IS NULL
 BEGIN
@@ -25,7 +25,7 @@ BEGIN
         Serial NVARCHAR(100) NOT NULL CONSTRAINT DF_Inventario_Serial DEFAULT '',
         Area NVARCHAR(150) NOT NULL CONSTRAINT DF_Inventario_Area DEFAULT '',
         AreaId NVARCHAR(50) NOT NULL CONSTRAINT DF_Inventario_AreaId DEFAULT '',
-        CONSTRAINT UQ_Inventario_DireccionIp UNIQUE (DireccionIp),
+        CONSTRAINT UQ_Inventario_DireccionIp_AreaId UNIQUE (DireccionIp, AreaId),
         CONSTRAINT CK_Inventario_Tipo CHECK (Tipo IN ('SERVIDOR','COMPUTADORA','ROUTER','SWITCH','ACCESS_POINT','IMPRESORA','VIDEOCAMARA','TELEFONO','DISPOSITIVO_IOT','UPS'))
     );
 END;
@@ -69,6 +69,7 @@ BEGIN
   Id BIGINT IDENTITY PRIMARY KEY, SwId BIGINT NOT NULL, VulnerabilidadId BIGINT NOT NULL,
   Estado VARCHAR(15) NOT NULL CONSTRAINT CK_Hallazgo_Estado CHECK(Estado IN ('MITIGADO','NO_MITIGADO')),
   FechaDeteccion DATE NOT NULL,
+  Observaciones NVARCHAR(2000) NULL,
   CONSTRAINT FK_Hallazgo_Software FOREIGN KEY(SwId) REFERENCES dbo.Software(SwId),
   CONSTRAINT FK_Hallazgo_Vulnerabilidad FOREIGN KEY(VulnerabilidadId) REFERENCES dbo.Vulnerabilidad(Id),
   CONSTRAINT UQ_Hallazgo_SoftwareVulnerabilidad UNIQUE(SwId,VulnerabilidadId)
