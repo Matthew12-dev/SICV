@@ -12,6 +12,7 @@ VulnTrack es una aplicación de escritorio para gestionar activos, software y vu
 
 ### 1. Preparar la base de datos
 
+Desde SQL Server Management Studio 22, restaurar el backup de la base de datos llamada VULNTRACK, ubicada en /sql con el nombre de VULNTRACK_BACKUP.bak
 
 ### 2. Configurar la conexión
 
@@ -31,6 +32,8 @@ Inicia sesión con una de las [cuentas de prueba](LOGIN-Y-TICKETS.md#cuentas-de-
 Para abrir el proyecto en IntelliJ IDEA, importa `pom.xml` como proyecto Maven y selecciona JDK 21. También puedes iniciar la aplicación con `.\mvnw.cmd javafx:run` desde la terminal de IntelliJ.
 
 ## Documentación
+
+Documentación ubicada en /docs, incluyendo los diagramas de Visual Paradigm y la documentación del proyecto.
 
 - [Roles y tickets de mitigación](LOGIN-Y-TICKETS.md)
 - [Consulta de CVE en la NVD](NVD.md)
